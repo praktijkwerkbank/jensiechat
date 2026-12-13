@@ -2,6 +2,12 @@
 
 All notable changes to Jensiechat are listed here. The version number lives in one place in the code (`JC_VERSIE` in `code/jensiechat/lib.php`) and in the metadata of `SKILL.md`.
 
+## 1.2.2 (2026-12-13)
+
+- New file `BOUWPAKKET.md` (English, Nederlands, Español): what Jensiechat is (a Claude skill with example code that you build, host and own), that it comes as is, and who is responsible for what.
+- Before a new installation, Claude first summarises that file and asks you to confirm it. The date and version of your confirmation go into your own `voortgang.md`.
+- No change to how Jensiechat works.
+
 ## 1.2.1 (2026-11-22)
 
 - Health now points to the right place: messages about a missing or broken token or app secret say "paste it below at Connection with Meta" instead of "put it in config.php".

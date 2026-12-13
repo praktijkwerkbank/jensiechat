@@ -4,7 +4,7 @@ description: "Self-hosted Instagram comment-to-DM: a keyword under a post gets a
 license: MIT
 metadata:
   author: Jens Kemna, Praktijkwerkbank (praktijkwerkbank.nl)
-  version: "1.2.1 (basic version)"
+  version: "1.2.2 (basic version)"
   tested: "Locally against a simulated Meta API (November 2026). The underlying code runs live on the maker's own hosting."
 ---
 
@@ -26,6 +26,10 @@ Someone comments under an Instagram post or reel with a word the user chose (for
 It runs on the user's own web hosting. A scheduled task (cron job) checks for new comments every 15 to 60 seconds; this is the main route, because without Meta's App Review, Meta only sends comment notifications (webhooks) for accounts that have a role on the app. The webhook is supported as an extra. Jensiechat slows down on Meta's reported usage, queues and retries, sends one message per person per automation per 24 hours, and anonymises data after 90 days. No App Review is needed.
 
 **This is the basic version.** It does not collect email addresses and does not hold a conversation in the chat. An extended version (a form for email addresses, a conversation in the chat after App Review) is planned. Users who want to hear about it can follow Jens on Instagram: @praktijkwerkbank. Do not promise a date.
+
+## First: what this is, and who is responsible
+
+Before the checklist of a new installation, give the user the short version of `BOUWPAKKET.md` in their own language, in your own words and in at most five lines: this is a skill (instructions plus example code) with which they build their own tool; they host and own it; it comes as is, without warranty or helpdesk; their changes and settings are their own responsibility; and a check by Claude is not a security audit. Then ask them to confirm that they understand and accept this. Do not start installing without that confirmation. Write the date and the version (`JC_VERSIE`) of their confirmation as the first line in `voortgang.md`, so it stays in their own project. Nothing about it goes to Jens Kemna.
 
 ## What you need before you start
 

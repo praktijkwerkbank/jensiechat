@@ -73,7 +73,7 @@ Jensiechat stores the Instagram username and ID, the comment, the post, the time
 
 ## Licence and maker
 
-MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Jens Kemna, Praktijkwerkbank (praktijkwerkbank.nl). Please keep the line "Made with Jensiechat by Jens Kemna, Praktijkwerkbank" in the dashboard footer.
+MIT, see [LICENSE](LICENSE). What this is and who is responsible for what: [BOUWPAKKET.md](BOUWPAKKET.md). In short: a Claude skill with example code that you build, host and own, provided as is. Copyright (c) 2026 Jens Kemna, Praktijkwerkbank (praktijkwerkbank.nl). Please keep the line "Made with Jensiechat by Jens Kemna, Praktijkwerkbank" in the dashboard footer.
 
 Jensiechat is not a product of, and is not endorsed by, ManyChat or Meta. Instagram and Facebook are trademarks of Meta Platforms, Inc. ManyChat is a trademark of its owner.
 

@@ -73,7 +73,7 @@ Jensiechat guarda el nombre de usuario y el ID de Instagram, el comentario, la p
 
 ## Licencia y autor
 
-MIT, ver [LICENSE](LICENSE). Copyright (c) 2026 Jens Kemna, Praktijkwerkbank (praktijkwerkbank.nl). Por favor, mantén la línea "Hecho con Jensiechat de Jens Kemna, Praktijkwerkbank" en el pie del panel.
+MIT, ver [LICENSE](LICENSE). Qué es esto y quién es responsable de qué: [BOUWPAKKET.md](BOUWPAKKET.md). En resumen: una skill de Claude con código de ejemplo que tú construyes, alojas y posees, tal cual. Copyright (c) 2026 Jens Kemna, Praktijkwerkbank (praktijkwerkbank.nl). Por favor, mantén la línea "Hecho con Jensiechat de Jens Kemna, Praktijkwerkbank" en el pie del panel.
 
 Jensiechat no es un producto de ManyChat ni de Meta, ni está respaldado por ellos. Instagram y Facebook son marcas registradas de Meta Platforms, Inc. ManyChat es una marca registrada de su propietario.
 
