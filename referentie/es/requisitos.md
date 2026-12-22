@@ -44,7 +44,7 @@ No hace falta MySQL, ni Node, ni SSH.
 
 ## 5. Acceso al administrador de archivos o FTP de tu proveedor
 
-**Qué es.** Tienes que poder subir archivos, descomprimir un zip, crear una carpeta o un subdominio y editar un archivo de texto (el archivo de ajustes).
+**Qué es.** Tienes que poder subir archivos, descomprimir un zip, crear un subdominio (o, si no es posible, una carpeta) y editar un archivo de texto (el archivo de ajustes).
 
 **Cómo comprobarlo.** Entra en tu proveedor. Si ves algo como "Administrador de archivos", "File Manager" o datos de FTP, está todo bien.
 

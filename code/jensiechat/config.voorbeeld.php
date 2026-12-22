@@ -2,10 +2,10 @@
 // Jensiechat: de instellingen. Dit is een voorbeeld; Jensiechat leest het niet.
 //
 // Zo gebruik je het:
-// 1. Kopieer dit bestand in de bestandsbeheerder van je host en noem de kopie config.php (in deze map).
-//    Veiliger: noem de kopie jensiechat-config.php en zet hem naast public_html, niet erin.
-//    Heeft je subdomein een eigen map, zoals chat.jouwpraktijk.nl, zet hem dan naast die map met de mapnaam erachter:
-//    jensiechat-config-chat.jouwpraktijk.nl.php. Jensiechat kijkt daar eerst.
+// 1. Kopieer dit bestand in de bestandsbeheerder van je host en zet de kopie naast de map van je subdomein, met de mapnaam erachter:
+//    jensiechat-config-chat.jouwpraktijk.nl.php naast de map chat.jouwpraktijk.nl. Jensiechat kijkt daar eerst.
+//    Heet je webmap public_html, noem de kopie dan jensiechat-config.php en zet hem naast public_html, niet erin.
+//    Kan dat niet, noem de kopie dan config.php en zet hem in deze map.
 // 2. Vul de waarden tussen de aanhalingstekens in. Laat de aanhalingstekens en de komma aan het eind van elke regel staan.
 // 3. Sla op en open het dashboard. Klopt er iets niet, dan zegt het dashboard wat.
 //
@@ -13,7 +13,7 @@
 return [
 
   // Het webadres van de map waar Jensiechat staat, zonder / aan het eind. Moet met https:// beginnen.
-  // Bijvoorbeeld 'https://jouwpraktijk.nl/chat' of 'https://chat.jouwpraktijk.nl'
+  // Bijvoorbeeld 'https://chat.jouwpraktijk.nl', of 'https://jouwpraktijk.nl/chat' als je geen subdomein kunt maken
   'adres' => '',
 
   // Een wachtwoord voor het dashboard, minstens 12 tekens. Bedenk een lange zin of laat je wachtwoordmanager er een maken.
@@ -57,7 +57,7 @@ return [
   // Tijdzone voor de grafieken en tijden.
   'tijdzone' => 'Europe/Amsterdam',
 
-  // Waar de database komt. Leeg = een map jensiechat-data naast je webmap (aanbevolen).
+  // Waar de database komt. Leeg = een map naast je webmap, met een naam die begint met jensiechat-data (aanbevolen).
   // Alleen invullen als je host dat niet toestaat, met het volledige pad, bijvoorbeeld '/home/jouwnaam/jensiechat-data'.
   // Maak die map eerst zelf. Bestaat hij niet, of mag de server er niet schrijven, dan stopt Jensiechat met een melding.
   'datamap' => '',

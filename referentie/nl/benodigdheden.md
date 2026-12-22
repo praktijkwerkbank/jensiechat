@@ -42,7 +42,7 @@ Geen MySQL, geen Node, geen SSH nodig.
 
 ## 5. Toegang tot de bestandsbeheerder of FTP van je host
 
-**Wat het is.** Je moet bestanden kunnen uploaden, een zip uitpakken, een map of subdomein maken en een tekstbestand (het instellingenbestand) kunnen bewerken.
+**Wat het is.** Je moet bestanden kunnen uploaden, een zip uitpakken, een subdomein maken (of, als dat niet kan, een map) en een tekstbestand (het instellingenbestand) kunnen bewerken.
 
 **Zo kijk je.** Log in bij je host. Zie je iets als "Bestandsbeheer", "File Manager" of FTP-gegevens, dan zit het goed.
 

@@ -42,7 +42,7 @@ No MySQL, no Node, no SSH needed.
 
 ## 5. Access to your host's file manager or FTP
 
-**What it is.** You must be able to upload files, extract a zip, create a folder or subdomain, and edit a text file (the settings file).
+**What it is.** You must be able to upload files, extract a zip, create a subdomain (or, if that is not possible, a folder), and edit a text file (the settings file).
 
 **How to check.** Log in at your host. If you see something like "File Manager" or FTP details, you are set.
 

@@ -4,7 +4,7 @@
 
 Lo que Claude dice y pregunta en cada fase, lo que hace el usuario, lo que sale mal y cuándo está terminada una fase. Los obstáculos con Meta ocurrieron de verdad durante la primera instalación del creador (noviembre de 2026).
 
-Reglas fijas: una pregunta cada vez; nunca claves en el chat; el usuario inicia sesión por sí mismo; nada se pone en marcha sin un sí claro; pide una captura de pantalla cuando una pantalla se vea distinta, con la frase "Asegúrate de que no se vea ningún token, secreto ni contraseña."
+Reglas fijas: una pregunta cada vez; nunca claves en el chat; el usuario inicia sesión por sí mismo; en el panel de hosting hace clic el usuario y Claude dice qué; nada se pone en marcha sin un sí claro; pide una captura de pantalla cuando una pantalla se vea distinta, con la frase "Asegúrate de que no se vea ningún token, secreto ni contraseña."
 
 Cada fase termina con tres líneas: **Qué funciona ahora**, **Cómo lo ves tú**, **Siguiente paso**. Después, actualiza `voortgang.md`.
 
@@ -26,7 +26,7 @@ Después, `requisitos.md`, punto por punto, una pregunta por mensaje. Si falta a
 
 ## Fase 1: decisiones
 
-Una a una: el nombre de la cuenta de Instagram; la dirección de la web; dónde va Jensiechat (una carpeta `tupractica.com/chat` o un subdominio `chat.tupractica.com`); el idioma (`nl`, `en` o `es`, ajuste `taal`); un nombre para el panel (`naam`; sin "Insta", "IG", "Facebook" ni "Meta") y un color de acento (`kleur`; el color principal de la web suele funcionar).
+Una a una: el nombre de la cuenta de Instagram; la dirección de la web; el subdominio donde va Jensiechat, por ejemplo `chat.tuconsulta.com` (solo si no puedes crear un subdominio: una carpeta como `tuconsulta.com/chat`, mira la fase 2); el idioma (`nl`, `en` o `es`, ajuste `taal`); un nombre para el panel (`naam`; sin "Insta", "IG", "Facebook" ni "Meta") y un color de acento (`kleur`; el color principal de la web suele funcionar).
 
 - **Qué funciona ahora:** las decisiones están tomadas.
 - **Cómo lo ves tú:** están en `voortgang.md`.
@@ -34,7 +34,12 @@ Una a una: el nombre de la cuenta de Instagram; la dirección de la web; dónde 
 
 ## Fase 2: revisión del alojamiento y subida
 
-1. **Carpeta o subdominio.** El usuario crea una carpeta dentro de la carpeta web (a menudo `public_html/chat`) o un subdominio en el panel de control del proveedor. Con un subdominio: activa también el certificado (gratuito); puede tardar hasta una hora. Pon como máximo un Jensiechat dentro de la misma `public_html`: dos ahí comparten sus ajustes y sus datos. El segundo va en un subdominio con carpeta propia junto a `public_html`, o en un hosting propio.
+1. **Subdominio.** Jensiechat tiene su propio subdominio, por ejemplo `chat.tuconsulta.com`, con una carpeta propia junto a la de la web. El usuario lo crea él mismo en el panel de control del proveedor; Claude no usa el panel y dice qué tiene que buscar el usuario.
+   - **Crearlo.** Busca en el panel "Subdominios" o "Dominios"; en algunos proveedores el subdominio se añade como una web nueva. Escribe `chat` en tu propio dominio. Si ese subdominio ya existe, para y mira primero para qué sirve.
+   - **La carpeta.** Si puedes elegir una carpeta, elige una junto a la de la web, por ejemplo `chat.tuconsulta.com`, y no `public_html/chat`. El panel muestra dónde está la carpeta; ahí van después los archivos. Si pone `domains/chat.tuconsulta.com/public_html`, está bien: es la carpeta web del propio subdominio, no la de la web. Si el proveedor siempre pone los subdominios dentro de la `public_html` de la web, también funciona. En ese caso abre Jensiechat solo por el subdominio.
+   - **Dirección y certificado.** Muchos proveedores crean solos el registro DNS. Si el tuyo no lo hace, el usuario añade él mismo solo el registro del subdominio, con el valor que indica el proveedor. Después activa en el panel el certificado (gratuito); puede tardar hasta una hora.
+   - **¿No puedes crear un subdominio?** Entonces una carpeta dentro de la web es la segunda opción: `public_html/chat`, con la dirección `tuconsulta.com/chat`. Explica por qué: es la misma dirección que la web, así que un fallo de seguridad en la web también afecta al chat.
+   - **Como máximo uno por carpeta web.** Pon como máximo un Jensiechat dentro de la misma `public_html`: dos ahí comparten sus ajustes y sus datos. El segundo va en un subdominio con carpeta propia junto a `public_html`, o en un hosting propio.
 2. **Subida.** Pon el contenido de `code/jensiechat/` en esa carpeta. Lo más fácil: sube la carpeta como zip en el administrador de archivos y descomprímela allí. Comprobación: la carpeta contiene `index.php`, `lib.php`, `plek.php`, `keuring.php` y las carpetas `r`, `taal` y `data`. Los archivos ocultos (`.htaccess`) tienen que ir también; algunos administradores de archivos los ocultan.
 3. **Revisión del alojamiento.** Abre `https://<dirección>/keuring.php`. La página sigue el idioma del navegador; añade `?lang=es`, `?lang=en` o `?lang=nl` para elegir. Cada punto sale en verde, naranja o rojo, con lo que hay que hacer. Arregla primero lo rojo. Lo más importante: "Protección con .htaccess" y "Carpeta para los datos"; la base de datos nunca debe poder descargarse por internet.
 4. **La pantalla de configuración.** Abre `https://<dirección>/`. Mientras no haya archivo de ajustes, el panel te lleva a la pantalla de configuración `instellen.php`. Allí el usuario hace esto:
@@ -44,12 +49,19 @@ Una a una: el nombre de la cuenta de Instagram; la dirección de la web; dónde 
    - comprueba la dirección de la carpeta (normalmente ya es correcta);
    - elige una contraseña del panel de al menos 12 caracteres. El botón "Créame una" genera una contraseña segura; guárdala enseguida en tu gestor de contraseñas. Con "Mostrar" ves lo que hay escrito.
 
-   Después pulsa **Configurar**. La pantalla escribe sola el archivo de ajustes: si puede, una carpeta por encima de la carpeta web como `jensiechat-config.php` (junto a `public_html`, no dentro). Si la carpeta web tiene un nombre propio, como `chat.tuconsulta.com`, ese nombre va detrás: `jensiechat-config-chat.tuconsulta.com.php`. Si no es posible, como `config.php` dentro de la carpeta de Jensiechat. También crea sola un `webhook_controlewoord` (palabra de verificación del webhook) y toma la zona horaria del navegador. Luego aparece "Listo. Tu chat está configurado." con el botón "Abrir tu panel". A partir de ese momento la pantalla de configuración queda cerrada para siempre. Las claves de Meta no van aquí; llegan en la fase 4.
+   Después pulsa **Configurar**. La pantalla escribe sola el archivo de ajustes. También crea sola un `webhook_controlewoord` (palabra de verificación del webhook) y toma la zona horaria del navegador. Luego aparece "Listo. Tu chat está configurado." con el botón "Abrir tu panel". A partir de ese momento la pantalla de configuración queda cerrada para siempre. Las claves de Meta no van aquí; llegan en la fase 4.
+
+   **Dónde van tus ajustes y tus datos.** Jensiechat elige el sitio solo, si puede fuera de la carpeta web. No tienes que crear nada para eso.
+   - La carpeta de tu subdominio se llama `chat.tuconsulta.com`: a su lado van el archivo `jensiechat-config-chat.tuconsulta.com.php` y la carpeta `jensiechat-data-chat.tuconsulta.com`.
+   - La carpeta web se llama `public_html`, la del propio subdominio o la de la web: junto a esa `public_html` van `jensiechat-config.php` y la carpeta `jensiechat-data`.
+   - El proveedor no deja que Jensiechat escriba ahí: entonces son `config.php` y la carpeta `data` dentro de la carpeta de Jensiechat, protegidos con `.htaccess`.
+
+   Estado muestra en "Dónde se guardan tus datos" dónde están los dos.
 
    Claude puede ayudar con el nombre, el color y la dirección, también en el navegador. En los campos de contraseña Claude deja de usar el navegador: el usuario los rellena solo, y Claude no pide la contraseña.
    - **"Esta pantalla está cerrada":** la pantalla de configuración solo funciona durante las primeras 24 horas después de subir los archivos. En el administrador de archivos, crea un archivo vacío `instellen.aan` en la carpeta de Jensiechat y vuelve a cargar la página.
    - **"Tu hosting no deja que Jensiechat escriba un archivo aquí...":** pulsa "Descargar config.php" y pon ese archivo como `config.php` en la carpeta de Jensiechat, con el administrador de archivos.
-   - **A mano (la forma antigua):** en el administrador de archivos, copia `config.voorbeeld.php`. Lo más seguro: llama a la copia `jensiechat-config.php` y ponla junto a `public_html` (en un subdominio con carpeta propia: `jensiechat-config-<nombre de la carpeta>.php` junto a esa carpeta). Si no: `config.php` dentro de la carpeta de Jensiechat. Rellena: `adres` (la dirección web de la carpeta), `dashboard_wachtwoord` (contraseña del panel, mínimo 12 caracteres, del gestor de contraseñas), `taal`, `naam`, `kleur` y un `webhook_controlewoord` inventado por ti (por ejemplo veinte letras y cifras al azar del gestor de contraseñas). Los campos de Meta se quedan vacíos. El resultado es el mismo.
+   - **A mano (la forma antigua):** en el administrador de archivos, copia `config.voorbeeld.php`. Lo más seguro: llama a la copia `jensiechat-config-<nombre de la carpeta>.php` y ponla junto a la carpeta del subdominio (si la carpeta web se llama `public_html`: `jensiechat-config.php` junto a esa `public_html`). Si no: `config.php` dentro de la carpeta de Jensiechat. Rellena: `adres` (la dirección web de la carpeta), `dashboard_wachtwoord` (contraseña del panel, mínimo 12 caracteres, del gestor de contraseñas), `taal`, `naam`, `kleur` y un `webhook_controlewoord` inventado por ti (por ejemplo veinte letras y cifras al azar del gestor de contraseñas). Los campos de Meta se quedan vacíos. El resultado es el mismo.
 5. **Abre el panel** en `https://<dirección>/` e inicia sesión con la contraseña.
 
 **Lo que sale mal:**
@@ -58,7 +70,7 @@ Una a una: el nombre de la cuenta de Instagram; la dirección de la web; dónde 
 - "La dirección debe empezar por https://": en la pantalla de configuración o en `adres` hay `http://` o nada.
 - Solo con la forma a mano: "Hay un error de escritura en ... hacia la línea ..." (There is a typo in ... around line ...): falta una comilla o una coma. Cada línea tiene la forma `'naam' => 'text',`.
 
-- **Qué funciona ahora:** el panel está en tu propia web, protegido con tu contraseña.
+- **Qué funciona ahora:** el panel está en tu propio subdominio, protegido con tu contraseña.
 - **Cómo lo ves tú:** en Estado (Health), "Todavía no hay ningún token" (Token: no token filled in yet) en rojo, que ahora es lo correcto, y "Dónde se guardan tus datos" (Where your data is stored) en verde o naranja.
 - **Siguiente paso:** la app en Meta (fase 3, la parte más larga).
 
@@ -126,10 +138,10 @@ El usuario pega un token o un secreto de la app nuevo en el panel, en Estado (He
 
 1. **Conexión con Meta.** Panel, Estado (Health), tarjeta "Conexión con Meta". El usuario pega él mismo desde el gestor de contraseñas: "Token de acceso" (el token del usuario del sistema), "ID de la app" y "Secreto de la app". "ID de Instagram" puede quedar vacío; Jensiechat lo busca con el token. Después pulsa **Guardar y comprobar**. Los valores se guardan en el archivo de ajustes de su propio servidor y no se vuelven a mostrar: en cada campo solo pone "guardado" o "vacío". No los pegues en el chat. Claude no usa el navegador en esta tarjeta; el usuario avisa cuando ha terminado.
    - "Una clave tiene un espacio o un carácter extraño. Cópiala de nuevo.": vuelve a copiar la clave del gestor de contraseñas, sin espacio ni salto de línea delante o detrás.
-   - "Tu hosting no deja que Jensiechat cambie el archivo de ajustes...": entonces el usuario pone él mismo las claves en el archivo de ajustes, con el administrador de archivos: `meta_token`, `meta_app_id` y `meta_app_geheim` (secreto de la app), entre las comillas. Claude dice qué línea es; el usuario escribe o pega. Claude no abre el archivo en el editor.
+   - "Tu hosting no deja que Jensiechat cambie el archivo de ajustes...": entonces el usuario pone él mismo las claves en el archivo de ajustes, con el administrador de archivos: `meta_token`, `meta_app_id` y `meta_app_geheim` (secreto de la app), entre las comillas. Claude dice qué línea es; el usuario abre el archivo él mismo y escribe o pega. Claude no usa el administrador de archivos.
    - La pantalla de configuración ya creó el `webhook_controlewoord`. Quien hizo el archivo de ajustes a mano lo inventó en la fase 2.
 2. Panel, Estado (Health), **Comprobar ahora** (Check now). "Token" y "Cuenta de Instagram" (Instagram account) se ponen en verde, con el nombre de tu cuenta.
-3. Estado (Health) muestra el comando para el cron job en "Comprobación propia" (Own check). En el panel de control del proveedor, crea un cron job que se ejecute **cada minuto** con ese comando. Si en tu proveedor PHP tiene otra ruta (por ejemplo una ruta con un número de versión), usa la ruta del proveedor.
+3. Estado (Health) muestra el comando para el cron job en "Comprobación propia" (Own check). En el panel de control del proveedor, el usuario crea él mismo un cron job que se ejecute **cada minuto** con ese comando; Claude dice qué se rellena en cada campo. Si en tu proveedor PHP tiene otra ruta (por ejemplo una ruta con un número de versión), usa la ruta del proveedor.
 4. Pasados dos minutos: vuelve a cargar Estado (Health).
 
 **Sale mal:** mira `si-ves-esto.md`.

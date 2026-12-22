@@ -2,7 +2,7 @@
 
 What Claude says and asks in each phase, what the user does, what goes wrong and when a phase is done. The stumbling blocks at Meta really happened during the maker's first installation (November 2026).
 
-Fixed rules: one question at a time; never keys in the chat; the user logs in themselves; nothing live without a clear yes; ask for a screenshot when a screen looks different, with the sentence "Make sure no token, secret or password is visible on it."
+Fixed rules: one question at a time; never keys in the chat; the user logs in themselves; in the hosting panel the user clicks and Claude says what; nothing live without a clear yes; ask for a screenshot when a screen looks different, with the sentence "Make sure no token, secret or password is visible on it."
 
 Every phase ends with three lines: **What works now**, **How you can see it yourself**, **Next step**. Then update `voortgang.md`.
 
@@ -24,7 +24,7 @@ Then `requirements.md`, item by item, one question per message. If something is 
 
 ## Phase 1: choices
 
-One at a time: the Instagram account name; the website address; where Jensiechat goes (a folder `yourpractice.com/chat` or a subdomain `chat.yourpractice.com`); the language (`nl`, `en` or `es`, setting `taal`); a name for the dashboard (`naam`; no "Insta", "IG", "Facebook" or "Meta" in it) and an accent colour (`kleur`; the main colour of the website usually works).
+One at a time: the Instagram account name; the website address; the subdomain where Jensiechat goes, for example `chat.yourpractice.com` (only if you cannot create a subdomain: a folder such as `yourpractice.com/chat`, see phase 2); the language (`nl`, `en` or `es`, setting `taal`); a name for the dashboard (`naam`; no "Insta", "IG", "Facebook" or "Meta" in it) and an accent colour (`kleur`; the main colour of the website usually works).
 
 - **What works now:** the choices are fixed.
 - **How you can see it yourself:** they are in `voortgang.md`.
@@ -32,7 +32,12 @@ One at a time: the Instagram account name; the website address; where Jensiechat
 
 ## Phase 2: hosting check and upload
 
-1. **Folder or subdomain.** The user creates a folder in the web folder (often `public_html/chat`) or a subdomain in the host's control panel. For a subdomain: also switch on the (free) certificate; this can take up to an hour. Put at most one Jensiechat under the same `public_html`: two there share their settings and data. A second one gets a subdomain with its own folder next to `public_html`, or its own hosting.
+1. **Subdomain.** Jensiechat gets its own subdomain, for example `chat.yourpractice.com`, with its own folder next to the website's folder. The user creates it in the host's control panel themselves; Claude does not use the panel and says what the user is looking for.
+   - **Create it.** Look in the panel for "Subdomains" or "Domains"; at some hosts you add the subdomain as a new website. Fill in `chat` for your own domain. If that subdomain already exists, stop and first find out what it is for.
+   - **The folder.** If you can choose a folder, take one next to the website's folder, for example `chat.yourpractice.com`, and not `public_html/chat`. The panel shows where the folder is; that is where the files go. If it says `domains/chat.yourpractice.com/public_html`, that is good: it is the web folder of the subdomain itself, not the website's. If the host always puts a subdomain inside the website's `public_html`, it works too. Then open Jensiechat only through the subdomain.
+   - **Address and certificate.** Many hosts create the DNS record by themselves. If yours does not, the user adds only the one record for the subdomain, with the value the host gives. Then switch on the (free) certificate in the panel; this can take up to an hour.
+   - **Cannot create a subdomain?** Then a folder inside the website is the second choice: `public_html/chat`, with the address `yourpractice.com/chat`. Say why: it is the same address as the website, so a leak in the site also affects the chat.
+   - **At most one per web folder.** Put at most one Jensiechat under the same `public_html`: two there share their settings and data. A second one gets a subdomain with its own folder next to `public_html`, or its own hosting.
 2. **Upload.** Put the contents of `code/jensiechat/` in that folder. Easiest: upload the folder as a zip in the file manager and extract it there. Check: the folder contains `index.php`, `lib.php`, `plek.php`, `keuring.php` and the folders `r`, `taal` and `data`. Hidden files (`.htaccess`) must come along; some file managers hide them.
 3. **Hosting check.** Open `https://<address>/keuring.php`. The page follows the language of the browser; add `?lang=en`, `?lang=nl` or `?lang=es` to choose. Each item is green, orange or red, with what to do. Fix red first. Most important: "Protection with .htaccess" and "Folder for the data"; the database must never be downloadable over the internet.
 4. **The setup screen.** Open `https://<address>/`. As long as there is no settings file, the dashboard sends you to the setup screen `instellen.php`. There the user does this:
@@ -42,12 +47,19 @@ One at a time: the Instagram account name; the website address; where Jensiechat
    - check the address of the folder (usually it is already right);
    - choose a dashboard password of at least 12 characters. The button "Make one for me" makes a strong password; put it in your password manager right away. "Show" lets you see what is there.
 
-   Then press **Set up**. The screen writes the settings file itself: preferably one folder above the web folder as `jensiechat-config.php` (next to `public_html`, not inside it). If the web folder has its own name, such as `chat.yourpractice.com`, that name is added: `jensiechat-config-chat.yourpractice.com.php`. If that is not possible, as `config.php` in the Jensiechat folder. It also makes a `webhook_controlewoord` (webhook verify word) by itself and takes over the time zone of the browser. Then it says "Done. Your chat is set up." with the button "Open your dashboard". From then on the setup screen is closed for good. The keys from Meta do not go here; they follow in phase 4.
+   Then press **Set up**. The screen writes the settings file itself. It also makes a `webhook_controlewoord` (webhook verify word) by itself and takes over the time zone of the browser. Then it says "Done. Your chat is set up." with the button "Open your dashboard". From then on the setup screen is closed for good. The keys from Meta do not go here; they follow in phase 4.
+
+   **Where your settings and data go.** Jensiechat chooses the place itself, preferably outside the web folder. You do not have to create anything for it.
+   - The folder of your subdomain is called `chat.yourpractice.com`: the file `jensiechat-config-chat.yourpractice.com.php` and the folder `jensiechat-data-chat.yourpractice.com` go next to it.
+   - The web folder is called `public_html`, either the subdomain's own or the website's: `jensiechat-config.php` and the folder `jensiechat-data` go next to that `public_html`.
+   - The host does not let Jensiechat write there: they become `config.php` and the folder `data` in the Jensiechat folder, protected with `.htaccess`.
+
+   Health shows at "Where your data is stored" where both are.
 
    Claude may help with the name, the colour and the address, also in the browser. At the password fields Claude stops using the browser: the user fills them in alone, and Claude does not ask for the password.
    - **"This screen is closed":** the setup screen only works in the first 24 hours after uploading. In the file manager, create an empty file `instellen.aan` in the Jensiechat folder and reload the page.
    - **"Your host does not let Jensiechat write a file here...":** press "Download config.php" and put that file in the Jensiechat folder as `config.php`, using the file manager.
-   - **By hand instead (the old way):** in the file manager, copy `config.voorbeeld.php`. Safest: name the copy `jensiechat-config.php` and put it next to `public_html` (for a subdomain with its own folder: `jensiechat-config-<folder name>.php` next to that folder). Otherwise: `config.php` in the Jensiechat folder. Fill in: `adres` (the web address of the folder), `dashboard_wachtwoord` (dashboard password, at least 12 characters, from the password manager), `taal`, `naam`, `kleur` and a self-made `webhook_controlewoord` (for example twenty random letters and digits from the password manager). The Meta fields stay empty. The result is the same.
+   - **By hand instead (the old way):** in the file manager, copy `config.voorbeeld.php`. Safest: name the copy `jensiechat-config-<folder name>.php` and put it next to the folder of the subdomain (if the web folder is called `public_html`: `jensiechat-config.php` next to that `public_html`). Otherwise: `config.php` in the Jensiechat folder. Fill in: `adres` (the web address of the folder), `dashboard_wachtwoord` (dashboard password, at least 12 characters, from the password manager), `taal`, `naam`, `kleur` and a self-made `webhook_controlewoord` (for example twenty random letters and digits from the password manager). The Meta fields stay empty. The result is the same.
 5. **Open the dashboard** at `https://<address>/` and log in with the password.
 
 **What goes wrong:**
@@ -56,7 +68,7 @@ One at a time: the Instagram account name; the website address; where Jensiechat
 - "The address must start with https://": the setup screen or `adres` contains `http://` or nothing.
 - Only with the manual way: "There is a typo in ... around line ...": a missing quote or comma. Every line looks like `'naam' => 'text',`.
 
-- **What works now:** the dashboard is on your own site, behind your password.
+- **What works now:** the dashboard is on your own subdomain, behind your password.
 - **How you can see it yourself:** under Health, "Token: no token filled in yet" (red, which is correct now) and "Where your data is stored" green or orange.
 - **Next step:** the app at Meta (phase 3, the longest part).
 
@@ -124,10 +136,10 @@ The user pastes a new token or app secret in the dashboard under Health, card "C
 
 1. **Connection with Meta.** Dashboard, Health, card "Connection with Meta". The user pastes from the password manager themselves: "Access token" (the system user's token), "App ID" and "App secret". "Instagram ID" can stay empty; Jensiechat looks it up with the token. Then **Save and check**. The values go into the settings file on the user's own server and are never shown again: each field only says "filled in" or "still empty". Do not paste them in the chat. Claude does not use the browser on this card; the user says when it is done.
    - "A key contains a space or an odd character. Copy it again.": copy the key again from the password manager, without a space or line break before or after it.
-   - "Your host does not let Jensiechat change the settings file...": then the user puts the keys into the settings file themselves, using the file manager: `meta_token`, `meta_app_id` and `meta_app_geheim` (app secret), between the quotes. Claude says which line it is; the user types or pastes. Claude does not open the file in the editor.
+   - "Your host does not let Jensiechat change the settings file...": then the user puts the keys into the settings file themselves, using the file manager: `meta_token`, `meta_app_id` and `meta_app_geheim` (app secret), between the quotes. Claude says which line it is; the user opens the file and types or pastes. Claude does not use the file manager.
    - The setup screen already made the `webhook_controlewoord`. Whoever made the settings file by hand made one up in phase 2.
 2. Dashboard, Health, **Check now**. "Token" and "Instagram account" turn green, with your account name.
-3. Health shows the command for the cron job at "Own check". In the host's control panel, create a cron job that runs **every minute** with that command. If PHP has another path at the host (for example a path with a version number), use the host's path.
+3. Health shows the command for the cron job at "Own check". In the host's control panel, the user creates a cron job themselves that runs **every minute** with that command; Claude says what to fill in where. If PHP has another path at the host (for example a path with a version number), use the host's path.
 4. After two minutes: reload Health.
 
 **Goes wrong:** see `if-you-see-this.md`.

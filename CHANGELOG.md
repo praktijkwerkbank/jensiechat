@@ -2,6 +2,16 @@
 
 All notable changes to Jensiechat are listed here. The version number lives in one place in the code (`JC_VERSIE` in `code/jensiechat/lib.php`) and in the metadata of `SKILL.md`.
 
+## 1.2.4 (2026-12-22)
+
+You do not have to do anything for an existing installation. A Jensiechat in a folder of your website, such as `yourpractice.com/chat`, keeps working and does not have to move. The database and your settings file do not change.
+
+- Its own subdomain, such as `chat.yourpractice.com`, is now the standard route in all guides and in all three languages. Before, the rules said this and the steps offered a folder in your website.
+- The installation steps now explain how to create a subdomain at your host, where its folder is, and where Jensiechat puts your settings file and data.
+- A folder inside your website is still possible if you cannot create a subdomain. It is the second choice, because it has the same address as your site, so a leak in the site also affects the chat.
+- In your hosting panel you now always click yourself and Claude says what to look for. Claude no longer opens the file manager or the cron job page.
+- Four messages on screen now match this. They use a subdomain as the example address, give the right name for a settings file next to a subdomain's folder, and say that you fill in the path at `datamap` when you create a data folder yourself.
+
 ## 1.2.3 (2026-12-22)
 
 Updating is safe for an existing installation: your settings file and database stay where they are and are found there, and the database gets three new columns by itself. Upload the hidden `.htaccess` files as well, and look at Health afterwards.
