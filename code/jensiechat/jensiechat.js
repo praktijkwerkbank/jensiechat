@@ -3,7 +3,7 @@
 // Alle zichtbare teksten komen uit taal/<taal>.json (de taal staat in config.php en in <html lang>).
 (function () {
   'use strict';
-  var OPSLAG = 'jensiechat-sleutel', sleutel = '', S = null, tab = 'overzicht', filter = 'alles', bewerk = null, timer = null, L = {};
+  var OPSLAG = 'jensiechat-sleutel', sleutel = '', S = null, tab = 'overzicht', filter = 'alles', bewerk = null, postOpen = '', timer = null, L = {};
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   /** Een tekst uit het taalbestand; {naam} wordt vervangen door v.naam. */
@@ -128,9 +128,11 @@
     if (g.pauze_tot > nu) uit.push({ s: 'let', t: T('chk.pauze'), p: T('chk.pauze_p', { klok: klok(g.pauze_tot) }) });
     uit.push({ s: g.wachtrij > 5 ? 'let' : 'ok', t: T('chk.wachtrij'), p: g.wachtrij ? Tn('chk.wachtrij', g.wachtrij) : T('chk.wachtrij_leeg') });
     uit.push({ s: g.fouten_24u ? 'let' : 'ok', t: T('chk.fouten'), p: g.fouten_24u ? T('chk.fouten_p', { n: g.fouten_24u }) : T('chk.fouten_geen') });
-    if (dataOpen === true) uit.push({ s: 'mis', t: T('chk.data'), p: T('chk.data_open') });
-    else if (g.data_in_webroot) uit.push({ s: 'let', t: T('chk.data'), p: T('chk.data_webmap') });
-    else uit.push({ s: 'ok', t: T('chk.data'), p: T('chk.data_ok') + (g.config_in_map ? ' ' + T('chk.config_in_map') : '') });
+    // Waar alles precies staat: nodig bij een backup, een verhuizing of het verwijderen.
+    var plek = g.data_map + '/\n' + g.config_bestand;
+    if (dataOpen === true) uit.push({ s: 'mis', t: T('chk.data'), p: T('chk.data_open'), code: plek });
+    else if (g.data_in_webroot) uit.push({ s: 'let', t: T('chk.data'), p: T('chk.data_webmap'), code: plek });
+    else uit.push({ s: 'ok', t: T('chk.data'), p: T('chk.data_ok') + (g.config_in_map ? ' ' + T('chk.config_in_map') : ''), code: plek });
     return uit;
   }
 
@@ -165,7 +167,7 @@
     grafiek(S.dagen);
     var rij = function (kop, naam, c) { return '<li class="rij">' + kop + '<div><div class="rij-naam">' + naam + '</div><div class="rij-sub">' + esc(T('ov.rij_sub', { reacties: c.reacties, verstuurd: c.verstuurd }) + (c.fout ? ', ' + T('ov.rij_mislukt', { n: c.fout }) : '')) + '</div></div><div class="rij-getal">' + esc(Tn('w.kliks', c.geklikt)) + '<small><span class="ratio">' + (c.ratio == null ? '–' : c.ratio + '%') + '</span></small></div></li>'; };
     $('ov-autos').innerHTML = S.automations.length ? '<ul class="rijen">' + S.automations.map(function (a) { return rij('<span class="duim duim-leeg">' + ICON.bericht + '</span>', esc(a.naam), a.cijfers); }).join('') + '</ul>' : '<p class="leeg">' + esc(T('ov.geen_autos')) + '</p>';
-    var posts = S.media.filter(function (m) { return m.cijfers; });
+    var posts = S.media.slice(0, 30).filter(function (m) { return m.cijfers; }); // het overzicht blijft kort; te kiezen zijn ze allemaal
     $('ov-reels').innerHTML = posts.length ? '<ul class="rijen">' + posts.map(function (m) { return rij(duim(m), m.permalink ? '<a href="' + esc(m.permalink) + '" target="_blank" rel="noopener">' + esc(m.naam) + '</a>' : esc(m.naam), m.cijfers); }).join('') + '</ul>' : '<p class="leeg">' + esc(T('ov.geen_posts')) + '</p>';
   }
 
@@ -196,6 +198,7 @@
     });
   }
 
+  function vervallen(j) { return j.vervallen ? ' ' + Tn('au.vervallen', j.vervallen) : ''; }
   function tekenAutos() {
     var el = $('auto-lijst');
     if (!S.automations.length) { el.innerHTML = '<div class="glas"><p class="leeg">' + esc(T('au.leeg')) + '</p></div>'; return; }
@@ -215,7 +218,7 @@
     el.querySelectorAll('[data-wissel]').forEach(function (i) {
       i.addEventListener('change', function () {
         var aan = i.checked; i.disabled = true;
-        api({ a: 'wissel', id: +i.dataset.wissel, aan: aan, filter: filter }).then(function (j) { i.disabled = false; verwerk(j, aan ? T('au.aangezet') : T('au.uitgezet')); })
+        api({ a: 'wissel', id: +i.dataset.wissel, aan: aan, filter: filter }).then(function (j) { i.disabled = false; if (!j.ok) { i.checked = !aan; if (!j.fout) j.fout = T('js.mis_algemeen'); } verwerk(j, aan ? T('au.aangezet') : T('au.uitgezet') + vervallen(j)); })
           .catch(function () { i.disabled = false; i.checked = !aan; toast(T('js.lukte_niet_verbinding'), true); });
       });
     });
@@ -339,7 +342,7 @@
     }).join('');
     el.querySelectorAll('[data-opnieuw]').forEach(function (b) {
       b.addEventListener('click', function () { b.disabled = true; api({ a: 'opnieuw', id: +b.dataset.opnieuw, filter: filter }).then(function (j) { verwerk(j, j.uitkomst === 'verstuurd' ? T('ac.t_verstuurd') : null);
-        if (j.uitkomst === 'pauze' || j.uitkomst === 'later') toast(T('ac.t_wachtrij'));
+        b.disabled = false; if (j.uitkomst === 'pauze' || j.uitkomst === 'later') toast(T('ac.t_wachtrij'));
         else if (j.uitkomst && j.uitkomst !== 'verstuurd') toast(T('ac.t_nog_niet'), true); }).catch(function () { b.disabled = false; toast(T('js.geen_verbinding'), true); }); });
     });
     el.querySelectorAll('[data-antwoord]').forEach(function (b) {
@@ -379,20 +382,25 @@
       b.disabled = false;
       if (j.ok) { f.reset(); verwerk(j); $('mk-uit').textContent = T('mk.bewaard'); }
       else { $('mk-uit').textContent = j.fout || ''; if (j.veld && f.elements[j.veld]) f.elements[j.veld].focus(); }
-    }).catch(function () { b.disabled = false; $('mk-uit').textContent = ''; });
+    }).catch(function () { b.disabled = false; $('mk-uit').textContent = T('js.lukte_niet_verbinding'); });
   });
   function controleer(b) {
     b.disabled = true; var oud = b.textContent; b.textContent = T('ge.bezig');
-    api({ a: 'controle_nu', filter: filter }).then(function (j) { b.disabled = false; b.textContent = oud; verwerk(j, T('ge.gecontroleerd') + ' ' + (j.nieuw ? Tn('ge.nieuw', j.nieuw) : T('ge.niets_nieuws'))); });
+    api({ a: 'controle_nu', filter: filter }).then(function (j) { b.disabled = false; b.textContent = oud; verwerk(j, T('ge.gecontroleerd') + ' ' + (j.nieuw ? Tn('ge.nieuw', j.nieuw) : T('ge.niets_nieuws'))); })
+      .catch(function () { b.disabled = false; b.textContent = oud; toast(T('js.lukte_niet_verbinding'), true); });
   }
   function webhookAan(b) {
-    b.disabled = true; api({ a: 'webhook_aanmelden', filter: filter }).then(function (j) { b.disabled = false; verwerk(j, T('ge.webhook_staat_aan')); });
+    b.disabled = true; api({ a: 'webhook_aanmelden', filter: filter }).then(function (j) { b.disabled = false; verwerk(j, T('ge.webhook_staat_aan')); })
+      .catch(function () { b.disabled = false; toast(T('js.lukte_niet_verbinding'), true); });
   }
   $('nu-controleren').addEventListener('click', function () { controleer($('nu-controleren')); });
   $('wis-form').addEventListener('submit', function (e) {
     e.preventDefault(); var n = $('wis-naam').value.trim(); if (!n) return;
     if (!confirm(T('ge.wis_zeker', { naam: n }))) return;
-    api({ a: 'verwijder_persoon', username: n, filter: filter }).then(function (j) { verwerk(j); $('wis-uit').textContent = j.ok ? (j.aantal ? Tn('ge.gewist', j.aantal) : T('ge.niets_gevonden')) : ''; $('wis-naam').value = ''; });
+    var b = this.querySelector('button[type=submit]'); if (b) b.disabled = true; $('wis-uit').textContent = T('ge.bezig');
+    api({ a: 'verwijder_persoon', username: n, filter: filter }).then(function (j) {
+      if (b) b.disabled = false; verwerk(j); $('wis-uit').textContent = j.ok ? (j.aantal ? Tn('ge.gewist', j.aantal) : T('ge.niets_gevonden')) : T('js.mis_algemeen'); if (j.ok) $('wis-naam').value = '';
+    }).catch(function () { if (b) b.disabled = false; $('wis-uit').textContent = T('js.lukte_niet_verbinding'); });
   });
 
   // ── Probeer een reactie ──
@@ -404,7 +412,7 @@
       api({ a: 'probeer', tekst: t }).then(function (j) {
         var m = j.match;
         $('probeer-uit').innerHTML = !m ? esc(T('pr.geen')) : esc(T('pr.reageert', { naam: m.naam })).replace(esc(m.naam), '<b>' + esc(m.naam) + '</b>') + (m.aan ? (m.test ? ' ' + esc(T('pr.test')) : '') : ' ' + esc(T('pr.uit'))) + ' ' + esc(T('pr.bericht')) + '<pre>' + linkjes(esc(m.dm)) + '</pre>' + (m.knoppen || []).map(function (k) { return '<div>' + esc(T('pr.knop')) + ' <b>' + esc(k.title) + '</b></div>'; }).join('');
-      });
+      }).catch(function () { $('probeer-uit').textContent = T('js.lukte_niet_verbinding'); });
     }, 250);
   });
   function linkjes(s) { return s.replace(/https?:\/\/[^\s<]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>'; }); }
@@ -418,7 +426,7 @@
   var VELDEN = ['naam', 'trefwoorden', 'dm_tekst', 'link', 'link2', 'slug', 'knop', 'knop2'];
   function openBlad(id, veld) {
     var a = id ? S.automations.filter(function (x) { return x.id === id; })[0] : null;
-    bewerk = a ? a.id : 0;
+    bewerk = a ? a.id : 0; postOpen = a ? a.media_id : '';
     $('blad-titel').textContent = a ? a.naam : T('bl.nieuw');
     $('blad-weg').hidden = !a;
     VELDEN.forEach(function (v) { zetFout(v, ''); });
@@ -513,7 +521,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault(); woordErbij();
     var x = {
-      id: bewerk, naam: form.elements.naam.value, trefwoorden: woorden, media_id: form.elements.media_id.value, dm_tekst: form.elements.dm_tekst.value,
+      id: bewerk, naam: form.elements.naam.value, trefwoorden: woorden, media_id: form.elements.media_id.value, media_open: postOpen, dm_tekst: form.elements.dm_tekst.value,
       link: form.elements.link.value, link2: form.elements.link2.value, slug: form.elements.slug.value,
       stijl: form.elements.stijl.value, knop: form.elements.knop.value, knop2: form.elements.knop2.value,
       antwoorden: [].slice.call($('antwoorden').querySelectorAll('input')).map(function (i) { return i.value; }),
@@ -524,7 +532,7 @@
     api({ a: 'opslaan', automation: x, filter: filter }).then(function (j) {
       knop.disabled = false;
       if (j.fouten) { var eerste = null; Object.keys(j.fouten).forEach(function (k) { zetFout(k, j.fouten[k]); eerste = eerste || k; }); var el = form.querySelector('[data-voor="' + eerste + '"]'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-      if (j.ok) { verwerk(j, T('bl.bewaard') + ' ' + (x.aan ? (x.test ? T('bl.aan_test') : T('bl.staat_aan')) : T('bl.staat_uit'))); sluitBlad(); }
+      if (j.ok) { verwerk(j, T('bl.bewaard') + ' ' + (x.aan ? (x.test ? T('bl.aan_test') : T('bl.staat_aan')) : T('bl.staat_uit') + vervallen(j))); sluitBlad(); }
       else verwerk(j);
     }).catch(function () { knop.disabled = false; toast(T('bl.bewaren_mislukt'), true); });
   });
@@ -544,7 +552,7 @@
     var h = (location.hash || '').slice(1); if (['overzicht', 'automations', 'mensen', 'activiteit', 'gezondheid'].indexOf(h) >= 0) tab = h;
     if (!sleutel) { toonSlot(); return; }
     api({ a: 'staat', filter: filter }).then(function (j) {
-      if (!j.ok) { toonSlot(); return; }
+      if (!j.ok) { toonSlot(); if (j._status !== 403 && j.fout) $('slot-fout').textContent = j.fout; return; }
       start(j);
     }).catch(toonSlot);
   });

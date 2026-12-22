@@ -8,7 +8,7 @@
 - Dirección de Jensiechat: 
 - Idioma del panel: es
 - Nombre y color del panel: 
-- config.php está: (en la carpeta / una carpeta por encima de la carpeta web)
+- Archivo de ajustes, nombre y sitio: (jensiechat-config... una carpeta por encima de la carpeta web / config.php en la carpeta de Jensiechat)
 
 ## Requisitos
 - [ ] Instagram de empresa o de creador, pública
@@ -25,9 +25,9 @@
 - [ ] 1 Decisiones
 - [ ] 2 Alojamiento revisado, código subido, el panel se abre
 - [ ] 3 App en Meta, token, identificador de la app y secreto de la app en el gestor de contraseñas
-- [ ] 4 Claves en config.php, el cron job se ejecuta (Estado en verde)
+- [ ] 4 Claves puestas en el panel (Estado, Conexión con Meta), el cron job se ejecuta (Estado en verde)
 - [ ] 5 Webhook (opcional)
-- [ ] 6 Primera automatización probada, modo de prueba desactivado
+- [ ] 6 Primera regla probada, modo de prueba desactivado
 - [ ] 7 Texto de privacidad en la web
 - [ ] 8 Terminado
 

@@ -10,13 +10,13 @@ This repository is also a Claude skill: Claude guides you through the installati
 
 ## What it does
 
-- Keyword automations for one post or reel, for all posts, or for "the next post I publish".
+- Keyword automations for one post or reel, for all posts (your 50 newest posts and reels), or for "the next post I publish".
 - A private reply with text and up to two buttons. If Meta refuses buttons, the same text goes out with the links below it.
 - A public reply under the comment, alternating between a few options.
 - Short links that count clicks, without IP addresses or cookies; link previews by robots are not counted.
 - Its own check through a cron job (the main route, because without Meta's App Review comment notifications only arrive for accounts with a role on the app), plus Meta's webhook for when it does arrive.
 - Slows down on the usage Meta reports, pauses on limits, queues and retries, one message per person per automation per 24 hours, anonymises after 90 days.
-- Dashboard in Dutch or English: Overview, Automations (editor with preview), Activity, People (with labels), Health (status with next steps, log, erase someone's data).
+- Dashboard in Dutch, English or Spanish: Overview, Automations (editor with preview), Activity, People (with labels), Health (status with next steps, log, erase someone's data).
 
 Not in this basic version: collecting email addresses, a conversation in the chat. An extended version is planned; follow @praktijkwerkbank on Instagram to hear about it.
 
@@ -27,7 +27,7 @@ Not in this basic version: collecting email addresses, a conversation in the cha
 | An Instagram account that is business or creator, and public | Instagram, Settings: a section for professional accounts; "Private account" is off | Switch for free: Settings, Account type and tools |
 | A Facebook Page connected to that Instagram account | Instagram, Edit profile, "Page" | Create a Page and connect it via Edit profile or Meta's Accounts Center |
 | Admin rights on that Page and on a business portfolio (business.facebook.com) holding the Page and the Instagram account, with two-factor authentication on | Business settings, Accounts and Users | Create a portfolio (free), add Page and account, switch on two-factor authentication |
-| Web hosting with PHP 8.1+, pdo_sqlite, curl, mbstring, HTTPS, and a cron job every minute; Apache or LiteSpeed preferred | Upload and open `keuring.php`; look for "Cron jobs" in your host's panel | Take a small hosting plan and a subdomain such as `chat.yourpractice.com` |
+| Web hosting with PHP 8.1+, pdo_sqlite, curl, mbstring, HTTPS, and a cron job every minute; Apache or LiteSpeed preferred | Upload `keuring.php` and `plek.php` together and open `keuring.php`; look for "Cron jobs" in your host's panel | Take a small hosting plan and a subdomain such as `chat.yourpractice.com` |
 | Access to your host's file manager or FTP | Log in at your host | Ask your host or your web builder |
 | Your own website with a privacy page | Can you edit your privacy statement? | Create a privacy page; a template is included |
 | A second Instagram account of your own, for testing | | Add an account in Instagram |
@@ -44,8 +44,8 @@ Full list: [referentie/en/requirements.md](referentie/en/requirements.md).
 **By hand.** The steps, in short (details in [referentie/en/installation-path.md](referentie/en/installation-path.md)):
 1. Create a folder (for example `public_html/chat`) or a subdomain with HTTPS.
 2. Upload the contents of `code/jensiechat/`, including the hidden `.htaccess` files.
-3. Open `https://<address>/keuring.php` and fix everything that is red.
-4. Open the address of the folder. The setup screen asks for the language, a name, a colour and a dashboard password, and writes the settings file for you (it is open for 24 hours after uploading). Prefer doing it by hand: copy `config.voorbeeld.php` to `jensiechat-config.php` one folder above your web folder (or to `config.php` in the folder) and fill in `adres`, `dashboard_wachtwoord` (12+ characters), `taal` (`nl`, `en` or `es`), `naam` and `kleur`.
+3. Open `https://<address>/keuring.php` (it follows the language of your browser; add `?lang=en`, `?lang=nl` or `?lang=es` to choose) and fix everything that is red.
+4. Open the address of the folder. The setup screen asks for the language, a name, a colour and a dashboard password, and writes the settings file for you (it is open for 24 hours after uploading). Prefer doing it by hand: copy `config.voorbeeld.php` to `config.php` in the folder (or, if your web folder is called `public_html`, to `jensiechat-config.php` next to it; for a subdomain with its own folder the name is `jensiechat-config-<folder name>.php`) and fill in `adres`, `dashboard_wachtwoord` (12+ characters), `taal` (`nl`, `en` or `es`), `naam` and `kleur`.
 5. Create the app at Meta (Business type, Instagram with Facebook login), a system user with access to the app, the Page and the Instagram account, and a token with `instagram_basic`, `instagram_manage_comments` and `instagram_manage_messages`. Switch on "Allow access to messages" in the Instagram app.
 6. In the dashboard, Health, "Connection with Meta": paste the access token, the app ID and the app secret, and press Save and check. (Or put `meta_token`, `meta_app_id` and `meta_app_geheim` in the settings file yourself.)
 7. Create a cron job that runs every minute with the command shown in Health.
@@ -55,15 +55,15 @@ Full list: [referentie/en/requirements.md](referentie/en/requirements.md).
 
 ## Update
 
-Upload the new code over the old folder. Your config file and data folder stay. Never overwrite your `config.php` with `config.voorbeeld.php`.
+First make a backup: copy the settings file and the data folder to a place outside your web folder, or download them (Health, "Where your data is stored", shows where both are). Then upload the new code over the old folder, including the hidden `.htaccess` files. Your config file and data folder stay. Never overwrite your `config.php` with `config.voorbeeld.php`. Once everything works after the update, delete that backup: it holds your keys and people's names and comments, and what you erase in Jensiechat stays in that copy.
 
 ## Remove
 
-Switch automations off, delete the cron job, delete the Jensiechat folder and the data folder (`jensiechat-data` next to your web folder), remove the app at Meta, and update your privacy text.
+Switch automations off, delete the cron job, delete the Jensiechat folder, the data folder and the settings file, revoke the token at Meta (at the system user) and remove the app there, and update your privacy text. Look one folder above your web folder too: the data folder is usually there with a name that starts with `jensiechat-data`, and the settings file with a name that starts with `jensiechat-config`. The settings file holds your token, app secret and dashboard password, so do not leave it behind. Health shows where both are; look that up before you delete the folder. If there is another Jensiechat on this hosting, first check in Health of that other one whether it uses the same data folder and settings file. If so, leave those two in place.
 
 ## Privacy
 
-Jensiechat stores the Instagram username and ID, the comment, the post, the time, whether the message was sent and whether the link was tapped. No IP addresses, no cookies, no profile pictures. After 90 days name, ID and text are erased; counts remain. The dashboard has "Erase someone's data" for requests. The data stays on your own hosting, by default outside the web folder. You are responsible for this data (GDPR); `code/privacy/` has a template text. Not legal advice.
+Jensiechat stores the Instagram username and ID, the comment, the post, the time, whether the message was sent, whether the link was tapped, and the labels you give someone. Jensiechat keeps no IP addresses, cookies or profile pictures; your web host does keep a technical log for a while, as with any website. After 90 days name, ID and text are erased, and labels as soon as no comment of that person is left; counts remain. The dashboard has "Erase someone's data" for requests. The data stays on your own hosting, by default outside the web folder. You are responsible for this data (GDPR); `code/privacy/` has a template text. Not legal advice.
 
 ## Honest limits
 

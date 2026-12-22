@@ -4,7 +4,7 @@ description: "Self-hosted Instagram comment-to-DM: a keyword under a post gets a
 license: MIT
 metadata:
   author: Jens Kemna, Praktijkwerkbank (praktijkwerkbank.nl)
-  version: "1.2.2 (basic version)"
+  version: "1.2.3 (basic version)"
   tested: "Locally against a simulated Meta API (November 2026). The underlying code runs live on the maker's own hosting."
 ---
 
@@ -33,7 +33,7 @@ Before the checklist of a new installation, give the user the short version of `
 
 ## What you need before you start
 
-Go through this list with the user **as a checklist, one question at a time**, at the start of every new installation. Start installing only when every item is there. If something is missing, help with that item first (each item says how). The full list with "how to check" and "what if you do not have it" is in `referentie/nl/benodigdheden.md` and `referentie/en/requirements.md`; use the one in the user's language.
+Go through this list with the user **as a checklist, one question at a time**, at the start of every new installation. Start installing only when every item is there. If something is missing, help with that item first (each item says how). The full list with "how to check" and "what if you do not have it" is in `referentie/nl/benodigdheden.md`, `referentie/en/requirements.md` and `referentie/es/requisitos.md`; use the one in the user's language.
 
 1. **An Instagram account that is professional (business or creator) and public.**
 2. **A Facebook Page connected to that Instagram account.**
@@ -55,7 +55,7 @@ Say honestly, before starting:
 
 ## Hard rules
 
-1. **Never ask for, and never accept, a password, token, app secret, API key or verification code in the chat.** Keys go onto the user's own server, typed by the user: in the dashboard under Health, "Connection with Meta" (since 1.2), or in `config.php` in the host's file manager. If a user pastes one anyway: say that this key must now be treated as leaked, tell them to create a new one and revoke the old one, and explain where (installation path, phase 3, "If a key leaks").
+1. **Never ask for, and never accept, a password, token, app secret, API key or verification code in the chat.** Keys go onto the user's own server, typed by the user: in the dashboard under Health, "Connection with Meta" (since 1.2), or in the settings file (`jensiechat-config...php` above the web folder, or `config.php`) in the host's file manager. If a user pastes one anyway: say that this key must now be treated as leaked, tell them to create a new one and revoke the old one, and explain where (installation path, phase 3, "If a key leaks").
 2. **The user logs in and verifies themselves.** Logging in, passwords, two-factor codes, identity checks, business verification, accepting terms or policies, and creating or copying tokens and app secrets are always done by the user. If a browser tool is available, Claude may help in the browser only as described in "Help in the browser" below. Never click through a login or identity check.
 3. **Nothing goes live without a clear yes**: uploading, switching an automation on, turning test mode off.
 4. **One question at a time**, in plain language. Explain a technical word the first time it appears ("scheduled task, your host calls this a cron job").
@@ -64,6 +64,7 @@ Say honestly, before starting:
 7. **Never message followers to test.** Testing is done in test mode with the user's own second account.
 8. **Do not promise anything about Meta that is not stated in `referentie/nl/meta-feiten.md`, `referentie/en/meta-facts.md` or `referentie/es/datos-de-meta.md`.** Say what is uncertain.
 9. **Do not buy anything or sign up for anything** on the user's behalf.
+10. **The user's website stays intact (four rules).** Install next to the website, never inside it. (1) Its own subdomain with its own folder next to the website, for example `chat.<domain>`, never inside the website's `public_html`; on classic cPanel choose a folder next to `public_html`. (2) Work only with access to that folder: suggest a separate FTP or SFTP account on the parent folder of the subdomain (web folder plus data folder). Never ask for or use the hosting panel, the WordPress password, the DNS login, a logged-in browser in the panel or a key to the whole hosting account. The user pastes the cron job themselves, using only the line the check page shows. If the host cannot limit an account to one folder, suggest separate hosting for the apps (for example a small Hostinger plan in the user's own name) and one DNS record pointing the subdomain there. Be honest: on the same hosting the app runs as the same user as the website; only separate hosting gives real separation. (3) A backup first, then upload file by file or as a zip in the app's own folder; never a whole-website or archive deploy. (4) DNS: only the one record for the subdomain, and often the host adds it by itself when the subdomain is created. Jensiechat sends no email, so no mail records are needed and nothing goes on the bare domain; the user adds the record, you dictate; if a record already exists with another value, stop and ask. See `BOUWPAKKET.md`.
 
 ## Help in the browser (optional, recommended for non-technical users)
 
@@ -80,11 +81,11 @@ Claude never, also not in the browser:
 - presses the final button of a step that cannot be undone (create app, publish, delete, submit) without the user saying yes to that specific step; preferably the user presses it;
 - creates the Meta developer account, or goes through any step with a box for terms or policies (this often comes up while creating the app): the user does those steps alone.
 
-**Stop before any screen that shows or creates a key or password.** Before the token window of a system user ("Generate token"), the app secret after "Show", the password fields of the setup screen (`instellen.php`), the "Connection with Meta" card in Health, or `config.php` opened in the file manager's editor: stop using the browser tool and take no screenshot. The user does that step alone and says when the key is no longer visible on screen. Then continue.
+**Stop before any screen that shows or creates a key or password.** Before the token window of a system user ("Generate token"), the app secret after "Show", the password fields of the setup screen (`instellen.php`), the "Connection with Meta" card in Health, or the settings file (`jensiechat-config...php` or `config.php`) opened in the file manager's editor: stop using the browser tool and take no screenshot. The user does that step alone and says when the key is no longer visible on screen. Then continue.
 
 Meta often asks automated browsers for an extra identity check, and shows screens differently per account and country. Then stop, let the user handle it in their own browser, and continue by describing the screens. Never try to get around a check. If the browser tool is not available or the user prefers it, describe each screen as before; the installation works the same.
 
-When the user has to put keys into `config.php`: guide them to the file manager themselves, tell them exactly which line to change and what goes between the quotes, and let them type or paste the key there. Claude may open the file manager page, but stops before the file is opened in the editor and does not type the key.
+When the user has to put keys into the settings file (`jensiechat-config...php` or `config.php`) by hand: guide them to the file manager themselves, tell them exactly which line to change and what goes between the quotes, and let them type or paste the key there. Claude may open the file manager page, but stops before the file is opened in the editor and does not type the key.
 
 ## Keeping track: voortgang.md
 
@@ -112,11 +113,11 @@ Explain in a few sentences what Jensiechat does and what it asks (the honest poi
 Ask, one at a time: the Instagram account name; the website address; where Jensiechat will live (a folder such as `yourpractice.com/chat` or a subdomain such as `chat.yourpractice.com`); the dashboard language (`nl`, `en` or `es`); a name for the dashboard and an accent colour (the main colour of their website is a good default). Avoid "Insta", "IG", "Facebook" or "Meta" in names.
 
 ### Phase 2. Hosting check and upload (20 to 40 minutes)
-1. The user creates the folder or subdomain in the host's panel and makes sure HTTPS works on it.
-2. The user uploads the contents of `code/jensiechat/` into that folder (zip upload and extract in the file manager is easiest; the folder must contain `index.php`, `lib.php` and the folders `r/`, `taal/` and `data/`).
-3. The user opens `https://<address>/keuring.php` and reads out (or screenshots) the result. Fix every red item first; each item says how. The data folder check matters most: the database must never be reachable over the internet.
+1. The user creates the folder or subdomain in the host's panel and makes sure HTTPS works on it. Put at most one Jensiechat under the same `public_html`: two there share their settings and data. A second one gets a subdomain with its own folder next to `public_html`, or its own hosting.
+2. The user uploads the contents of `code/jensiechat/` into that folder (zip upload and extract in the file manager is easiest; the folder must contain `index.php`, `lib.php`, `plek.php` and the folders `r/`, `taal/` and `data/`).
+3. The user opens `https://<address>/keuring.php` (it follows the browser language; `?lang=nl`, `?lang=en` or `?lang=es` chooses one) and reads out (or screenshots) the result. Fix every red item first; each item says how. The data folder check matters most: the database must never be reachable over the internet.
 4. The user opens `https://<address>/` (the dashboard sends them to the setup screen `instellen.php` while nothing is set up). On that screen they pick the language, fill in the name of the chat, pick a colour, check the address and choose a dashboard password (at least 12 characters; the button "Make one for me" makes a strong one, which goes straight into their password manager). Claude may help with the name, colour and address, also in the browser, but the user fills in the password fields alone. The screen writes the settings file itself (one folder above the web folder when the host allows it, otherwise `config.php` here) and then closes for good. No keys from Meta go here.
-   - Do this **right after uploading**: until the form is saved, anyone who finds the address could fill it in. If the screen says "already set up" and the user did not do it: delete the settings file (`jensiechat-config.php` one folder above the web folder, or `config.php` in the Jensiechat folder) and the database `jensiechat.db` (in `jensiechat-data` next to the web folder, or in `data/`) in the file manager, then fill in the screen at once (an existing database also keeps the screen closed).
+   - Do this **right after uploading**: until the form is saved, anyone who finds the address could fill it in. If the screen says "already set up" and the user did not do it, first find out together whether there is another Jensiechat on this hosting (another folder or domain with `jensiechat.js`, or a cron job for another `cron.php`): two under the same `public_html` share their settings file and database. If there is, or if it is unclear, delete nothing and put the new one on a subdomain with its own folder next to `public_html`, or on its own hosting. Only if there is certainly no other one: delete the settings file (one folder above the web folder, name starting with `jensiechat-config`, or `config.php` in the Jensiechat folder) and the database `jensiechat.db` (next to the web folder in a folder whose name starts with `jensiechat-data`, or in `data/`) in the file manager, then fill in the screen at once (an existing database also keeps the screen closed).
    - The password uses only letters without accents, digits and plain punctuation (é, € or spaces do not work when logging in); "Make one for me" always gives a good one.
    - If the screen says it is closed: it only opens in the first 24 hours after uploading. The user creates an empty file `instellen.aan` in the Jensiechat folder and reloads.
    - If the host cannot write the file: the screen offers `config.php` as a download; the user uploads it into the Jensiechat folder.
@@ -139,7 +140,7 @@ Done when: Token, Instagram account and Own check are green.
 In the Meta app, Instagram, Webhooks: the callback URL is shown in Health, the verify token is the `webhook_controlewoord` from the settings file (Health does not show it; the user copies it from the file in the file manager, alone); subscribe to `comments`. Then "Switch on notifications" in Health. Say clearly: without App Review, notifications usually only arrive for accounts with a role on the app, so "no notification yet" is normal. The cron job does the work.
 
 ### Phase 6. First automation, in test mode (20 minutes)
-Ask, one at a time: the keyword; the link; which post (one post, all posts, or "the next post I publish"). Propose in the user's tone of voice: the message (above buttons at most 610 characters; without buttons at most 1000 bytes), the button text (at most 20 characters), and three public replies. Use "Try a comment" in the dashboard to show the result. Save with **On** and **Test mode** on, with their second account in the test list. The user comments the keyword from the second account and checks: the private message arrives (within about a minute), the public reply appears, and a tap on the button shows up as "Clicked" under Activity. Then, after a clear yes: test mode off.
+Ask, one at a time: the keyword; the link; which post (one post from the list, all posts, meaning the 50 newest, or "the next post I publish"; an older post that is not in the list cannot be chosen). Propose in the user's tone of voice: the message (above buttons at most 610 characters; without buttons at most 1000 bytes), the button text (at most 20 characters), and three public replies. Use "Try a comment" in the dashboard to show the result. Save with **On** and **Test mode** on, with their second account in the test list. The user comments the keyword from the second account and checks: the private message arrives (within about a minute), the public reply appears, and a tap on the button shows up as "Clicked" under Activity. Then, after a clear yes: test mode off.
 
 Advice to give: say in the post what people get and which word to comment; no "follow me first" requirement; keep replying personally too; if another tool (such as ManyChat) also answers comments on the same post, switch that one off first, because Meta allows only one private reply per comment.
 
@@ -152,8 +153,8 @@ Give these points: look at Health once a week (green is good); if something stop
 ## An existing installation
 
 - **"It does not work."** Ask what Health says (a screenshot without keys is fine). Suspects in this order: the cron job is not running; the token was revoked (for example after a Facebook password change); the certificate expired; a Meta limit; the switch for message access was turned off; Meta changed something. Use the table "If you see this, do this".
-- **Update:** upload the new code over the old folder. `config.php` and the data folder stay. Never overwrite `config.php` with `config.voorbeeld.php`.
-- **Stop using it:** switch automations off, delete the cron job, delete the folder and the data folder, remove the app at Meta, update the privacy text.
+- **Update:** first a backup of the settings file and the data folder, kept outside the web folder or downloaded (Health, "Where your data is stored", shows where both are). Then upload the new code over the old folder, including the hidden `.htaccess` files. The settings file and the data folder stay. Never overwrite `config.php` with `config.voorbeeld.php`. Once everything works after the update, tell the user to delete that backup: it holds the keys and people's names and comments, and "Erase someone's data" and the 90-day clean-up do not reach it.
+- **Stop using it:** switch automations off, delete the cron job, look up in Health where the data folder and the settings file are, then delete the Jensiechat folder, the data folder and the settings file. Those last two are usually one folder above the web folder, with names starting with `jensiechat-data` and `jensiechat-config`; otherwise they are `data/` and `config.php` in the folder itself. The settings file holds the token, the app secret and the dashboard password, so never leave it behind. The user also revokes the token at Meta (at the system user), removes the app there and updates the privacy text. If there is another Jensiechat on this hosting, first check in Health of that other one whether it uses the same data folder and settings file. If so, leave those two in place.
 
 ## What Meta allows (short)
 
@@ -168,7 +169,8 @@ Details with sources: `referentie/nl/meta-feiten.md` / `referentie/en/meta-facts
 | Path | What |
 |---|---|
 | `SKILL.md` | These instructions |
+| `BOUWPAKKET.md` | What this is, who is responsible for what, and the four rules that keep the user's site intact, in three languages |
 | `README.md`, `README.nl.md`, `README.es.md`, `LICENSE`, `CHANGELOG.md`, `SECURITY.md` | For people and GitHub; MIT licence, versions, how to report a security problem |
-| `code/jensiechat/` | The program to upload (PHP, JS, CSS, `.htaccess`, `config.voorbeeld.php`, `keuring.php`, the setup screen `instellen.php`, short links in `r/`, texts in `taal/nl.json`, `taal/en.json` and `taal/es.json`) |
+| `code/jensiechat/` | The program to upload (PHP, JS, CSS, `.htaccess`, `config.voorbeeld.php`, `keuring.php`, `plek.php` (where settings and data are stored), the setup screen `instellen.php`, short links in `r/`, texts in `taal/nl.json`, `taal/en.json` and `taal/es.json`) |
 | `code/privacy/` | Privacy text templates, Dutch, English and Spanish |
 | `referentie/nl/`, `referentie/en/`, `referentie/es/` | Requirements, installation path (with the Meta screens in phase 3), "if you see this, do this", Meta facts, progress template |

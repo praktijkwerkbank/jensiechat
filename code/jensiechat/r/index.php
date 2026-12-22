@@ -9,7 +9,7 @@
 define('JC_APP', 'link');
 require __DIR__ . '/../lib.php';
 header('X-Robots-Tag: noindex, nofollow'); header('Cache-Control: no-store'); header('Referrer-Policy: no-referrer-when-downgrade');
-$slug = strtolower((string)($_GET['s'] ?? '')); $code = strtolower((string)($_GET['c'] ?? '')); $welke = ($_GET['w'] ?? '') === '2' ? 2 : 1;
+$slug = strtolower(jc_tekst($_GET['s'] ?? '')); $code = strtolower(jc_tekst($_GET['c'] ?? '')); $welke = ($_GET['w'] ?? '') === '2' ? 2 : 1;
 $a = null; $doel = '';
 try {
   $a = preg_match('/^[a-z0-9-]{1,40}$/', $slug) ? jc_automation_slug($slug) : null;
@@ -20,7 +20,7 @@ try {
   $doel = $a ? ($welke === 2 && $a['link2'] !== '' ? $a['link2'] : $a['link']) : '';
 } catch (Throwable $e) { $a = null; } // de database even niet bereikbaar: dan naar de homepage, nooit een foutpagina
 if (!$a || $doel === '' || !preg_match('#^https://#', $doel)) { header('Location: ' . jc_homepage(), true, 302); exit; }
-$ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+$ua = jc_tekst($_SERVER['HTTP_USER_AGENT'] ?? '');
 $robot = $ua === '' || preg_match('/facebookexternalhit|facebot|meta-external|externalhit|bot\b|bot\/|crawler|spider|preview|whatsapp|telegram|slack|discord|twitter|linkedin|skype|curl|wget|python|go-http|headless|okhttp/i', $ua);
 header('Location: ' . $doel, true, 302);
 jc_klaar_met_antwoord();
@@ -29,7 +29,6 @@ try {
   $db = jc_db(); $rid = null;
   if ($code !== '' && preg_match('/^[a-z0-9]{4,12}$/', $code)) {
     $s = $db->prepare('SELECT id FROM reacties WHERE code=? AND automation_id=?'); $s->execute([$code, $a['id']]); $rid = $s->fetchColumn() ?: null;
-    if ($rid) $db->prepare('UPDATE reacties SET kliks=kliks+1, klik_ts=COALESCE(klik_ts, ?) WHERE id=?')->execute([time(), $rid]);
   }
-  $db->prepare('INSERT INTO klikken (automation_id, reactie_id, welke, ts) VALUES (?,?,?,?)')->execute([$a['id'], $rid, $welke, time()]);
+  jc_klik_tel($a['id'], $rid ? (int)$rid : null, $welke);
 } catch (Throwable $e) { /* een klik tellen mag het doorsturen nooit blokkeren */ }

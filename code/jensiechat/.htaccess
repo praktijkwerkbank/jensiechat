@@ -1,8 +1,11 @@
 # Jensiechat. Besloten dashboard: nooit in zoekmachines, geen cache, motor en instellingen niet opvraagbaar.
 RewriteEngine On
-RewriteRule ^(lib|config|config\.voorbeeld)\.php$ - [F,L]
+RewriteRule ^(lib|plek)\.php$ - [F,L,NC]
+# Het instellingenbestand en elke kopie ervan (config.php.bak, config-oud.php, jensiechat-config.php).
+RewriteRule (^|/)[^/]*config[^/]*$ - [F,L,NC]
 RewriteRule ^data(/|$) - [F,L]
-RewriteRule \.(db|db-wal|db-shm|lock|sqlite|md|tmp|aan)$ - [F,L]
+RewriteRule \.(db|db-wal|db-shm|lock|sqlite|md|tmp|aan|bak|backup|old|oud|orig|save|copy|swp|swo|log|sql|zip|gz|tar|tgz)$ - [F,L,NC]
+RewriteRule (\.php[^/]+|~)$ - [F,L,NC]
 RewriteRule (^|/)\.jc- - [F,L]
 Options -Indexes
 DirectoryIndex index.php

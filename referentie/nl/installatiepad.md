@@ -30,9 +30,9 @@ Een voor een: de naam van het Instagram-account; het adres van de website; waar 
 
 ## Fase 2: hosting keuren en uploaden
 
-1. **Map of subdomein.** De gebruiker maakt in het paneel van de host een map in de webmap (vaak `public_html/chat`) of een subdomein. Bij een subdomein: in het paneel ook het (gratis) certificaat aanzetten; dat kan tot een uur duren.
-2. **Uploaden.** De inhoud van `code/jensiechat/` in die map zetten. Het makkelijkst: de map als zip uploaden in de bestandsbeheerder en daar uitpakken. Controle: in de map staan `index.php`, `lib.php`, `keuring.php` en de mappen `r`, `taal` en `data`. Verborgen bestanden (`.htaccess`) moeten mee; in sommige bestandsbeheerders staat "verborgen bestanden tonen" uit.
-3. **Keuring.** Open `https://<adres>/keuring.php`. Elk punt is groen, oranje of rood, met wat je doet. Rood eerst oplossen. Belangrijkst: "Afscherming met .htaccess" en "Map voor de gegevens"; de database mag nooit via internet op te halen zijn.
+1. **Map of subdomein.** De gebruiker maakt in het paneel van de host een map in de webmap (vaak `public_html/chat`) of een subdomein. Bij een subdomein: in het paneel ook het (gratis) certificaat aanzetten; dat kan tot een uur duren. Zet hooguit een Jensiechat onder dezelfde `public_html`: twee daar delen hun instellingen en gegevens. Een tweede krijgt een subdomein met een eigen map naast `public_html`, of eigen hosting.
+2. **Uploaden.** De inhoud van `code/jensiechat/` in die map zetten. Het makkelijkst: de map als zip uploaden in de bestandsbeheerder en daar uitpakken. Controle: in de map staan `index.php`, `lib.php`, `plek.php`, `keuring.php` en de mappen `r`, `taal` en `data`. Verborgen bestanden (`.htaccess`) moeten mee; in sommige bestandsbeheerders staat "verborgen bestanden tonen" uit.
+3. **Keuring.** Open `https://<adres>/keuring.php`. De pagina volgt de taal van de browser; met `?lang=nl`, `?lang=en` of `?lang=es` erachter kies je zelf. Elk punt is groen, oranje of rood, met wat je doet. Rood eerst oplossen. Belangrijkst: "Afscherming met .htaccess" en "Map voor de gegevens"; de database mag nooit via internet op te halen zijn.
 4. **Het invulscherm.** Open `https://<adres>/`. Zolang er geen instellingenbestand is, stuurt het dashboard je door naar het invulscherm `instellen.php`. Daar doet de gebruiker dit:
    - bovenaan de taal kiezen (Nederlands, English of Español);
    - de naam van de chat invullen;
@@ -40,19 +40,19 @@ Een voor een: de naam van het Instagram-account; het adres van de website; waar 
    - het adres van de map controleren (meestal klopt het al);
    - een dashboardwachtwoord kiezen van minstens 12 tekens. De knop "Maak er een voor me" maakt een sterk wachtwoord; zet het meteen in je wachtwoordmanager. Met "Toon" zie je wat er staat.
 
-   Dan op **Instellen** drukken. Het scherm schrijft zelf het instellingenbestand: liefst een map boven de webmap als `jensiechat-config.php` (naast `public_html`, niet erin), anders als `config.php` in de map van Jensiechat. Het maakt ook zelf een `webhook_controlewoord` en neemt de tijdzone van de browser over. Daarna staat er "Klaar. Je chat is ingesteld." met de knop "Open je dashboard". Vanaf dan gaat het invulscherm voorgoed dicht. De sleutels van Meta komen hier niet; die volgen in fase 4.
+   Dan op **Instellen** drukken. Het scherm schrijft zelf het instellingenbestand: liefst een map boven de webmap als `jensiechat-config.php` (naast `public_html`, niet erin). Heeft de webmap een eigen naam, zoals `chat.jouwpraktijk.nl`, dan komt die naam erachter: `jensiechat-config-chat.jouwpraktijk.nl.php`. Kan dat niet, dan als `config.php` in de map van Jensiechat. Het maakt ook zelf een `webhook_controlewoord` en neemt de tijdzone van de browser over. Daarna staat er "Klaar. Je chat is ingesteld." met de knop "Open je dashboard". Vanaf dan gaat het invulscherm voorgoed dicht. De sleutels van Meta komen hier niet; die volgen in fase 4.
 
    Claude mag helpen met de naam, de kleur en het adres, ook in de browser. Bij de wachtwoordvelden stopt Claude met de browser: die vult de gebruiker zelf in, en Claude vraagt niet naar het wachtwoord.
    - **"Dit scherm staat dicht":** het invulscherm werkt alleen in de eerste 24 uur na het uploaden. Maak in de bestandsbeheerder een leeg bestand `instellen.aan` in de map van Jensiechat en laad de pagina opnieuw.
    - **"Je host laat Jensiechat hier geen bestand schrijven...":** druk op "Download config.php" en zet dat bestand als `config.php` in de map van Jensiechat, via de bestandsbeheerder.
-   - **Liever met de hand (de oude manier):** in de bestandsbeheerder `config.voorbeeld.php` kopiëren. Veiligst: de kopie `jensiechat-config.php` noemen en een map boven de webmap zetten. Anders: `config.php` in de map van Jensiechat. Invullen: `adres`, `dashboard_wachtwoord` (minstens 12 tekens, uit de wachtwoordmanager), `taal`, `naam`, `kleur` en een zelfbedacht `webhook_controlewoord` (bijvoorbeeld twintig willekeurige letters en cijfers uit de wachtwoordmanager). De Meta-velden blijven leeg. Het resultaat is hetzelfde.
+   - **Liever met de hand (de oude manier):** in de bestandsbeheerder `config.voorbeeld.php` kopiëren. Veiligst: de kopie `jensiechat-config.php` noemen en naast `public_html` zetten (bij een subdomein met een eigen map: `jensiechat-config-<mapnaam>.php` naast die map). Anders: `config.php` in de map van Jensiechat. Invullen: `adres`, `dashboard_wachtwoord` (minstens 12 tekens, uit de wachtwoordmanager), `taal`, `naam`, `kleur` en een zelfbedacht `webhook_controlewoord` (bijvoorbeeld twintig willekeurige letters en cijfers uit de wachtwoordmanager). De Meta-velden blijven leeg. Het resultaat is hetzelfde.
 5. **Dashboard openen** op `https://<adres>/` en inloggen met het wachtwoord.
 
 **Waar het misgaat:**
-- Een witte pagina of "500": vaak een te oude PHP-versie. Kijk wat de keuring zegt.
+- Een witte pagina of "500": vaak een te oude PHP-versie, soms een bestand dat niet mee geüpload is. Kijk wat de keuring zegt.
 - "Dit scherm staat dicht", "Je host laat Jensiechat hier geen bestand schrijven..." of "Jensiechat is al ingesteld" terwijl de gebruiker het scherm niet zelf invulde: zie `als-je-dit-ziet.md`.
 - "Het adres moet met https:// beginnen": in het invulscherm of in `adres` staat `http://` of niets.
-- Alleen bij de handmatige manier: "Er zit een tikfout in config.php rond regel ...": een aanhalingsteken of komma vergeten. Elke regel ziet eruit als `'naam' => 'tekst',`.
+- Alleen bij de handmatige manier: "Er zit een tikfout in ... rond regel ...": een aanhalingsteken of komma vergeten. Elke regel ziet eruit als `'naam' => 'tekst',`.
 
 - **Wat er nu werkt:** het dashboard staat op je eigen site, achter je wachtwoord.
 - **Zo zie je het zelf:** onder Gezondheid staat "Token: nog geen token ingevuld" (rood, dat klopt nu) en "Plek van je gegevens" groen of oranje.
@@ -110,7 +110,7 @@ In de Instagram-app op je telefoon, ingelogd als je praktijkaccount: Instellinge
 Plakt iemand een token, app-geheim of wachtwoord in de chat of op een schermafbeelding, dan geldt die als gelekt:
 - **token:** maak bij de systeemgebruiker een nieuw token en trek het oude in (bij de systeemgebruiker, tokens beheren of intrekken);
 - **app-geheim:** App-instellingen, Basis, het geheim opnieuw instellen ("Reset");
-- **dashboardwachtwoord:** kies een nieuw en zet het in het instellingenbestand (`jensiechat-config.php` een map boven de webmap, of `config.php` in de map van Jensiechat), via de bestandsbeheerder.
+- **dashboardwachtwoord:** kies een nieuw en zet het in het instellingenbestand (een map boven de webmap, met een naam die begint met `jensiechat-config`, of `config.php` in de map van Jensiechat), via de bestandsbeheerder.
 
 Een nieuw token of app-geheim plakt de gebruiker in het dashboard onder Gezondheid, kaart "Koppeling met Meta". Alleen het nieuwe veld invullen: een leeg veld houdt de huidige waarde.
 
@@ -174,6 +174,6 @@ Claude vult `code/privacy/privacy-tekst.nl.md` in met de gegevens van de praktij
 
 Meegeven: eens per week naar Gezondheid kijken; als iets stilvalt, worden reacties jonger dan 7 dagen alsnog beantwoord zodra het weer werkt; eens per jaar de privacytekst nalopen en het dashboardwachtwoord vervangen (in het instellingenbestand, via de bestandsbeheerder). In `voortgang.md` noteren dat de installatie klaar is.
 
-Bijwerken: nieuwe code over de oude map heen uploaden. Het instellingenbestand en de datamap blijven staan. Nooit het instellingenbestand overschrijven met `config.voorbeeld.php`.
+Bijwerken: eerst een backup van het instellingenbestand en de datamap, op een plek buiten de webmap of op de eigen computer (Gezondheid laat bij "Plek van je gegevens" zien waar beide staan). Daarna de nieuwe code over de oude map heen uploaden, ook de verborgen `.htaccess`-bestanden. Het instellingenbestand en de datamap blijven staan. Nooit het instellingenbestand overschrijven met `config.voorbeeld.php`. Werkt alles na het bijwerken, gooi die backup dan weg: er staan je sleutels in en de namen en reacties van mensen, en wat je in Jensiechat wist, blijft in die kopie staan.
 
-Stoppen: automations uit, cronjob weg, de map en de datamap wissen, ook het instellingenbestand wissen (kijk ook een map boven de webmap, `jensiechat-config.php`), de app bij Meta verwijderen, privacytekst aanpassen.
+Stoppen: automations uit, cronjob weg, de map en de datamap wissen, ook het instellingenbestand wissen (kijk ook een map boven de webmap: namen die beginnen met `jensiechat-config` en `jensiechat-data`; Gezondheid laat zien waar ze staan, zoek dat op voordat je de map wist), het token bij Meta intrekken (bij de systeemgebruiker), de app bij Meta verwijderen, privacytekst aanpassen. Staat er nog een andere Jensiechat op deze hosting, kijk dan eerst in Gezondheid van die andere of hij dezelfde datamap en hetzelfde instellingenbestand gebruikt. Zo ja, laat die twee dan staan.

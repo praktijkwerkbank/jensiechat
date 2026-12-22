@@ -8,7 +8,7 @@
 - Adres van Jensiechat: 
 - Taal dashboard: nl
 - Naam en kleur dashboard: 
-- config.php staat: (in de map / een map boven de webmap)
+- Instellingenbestand, naam en plek: (jensiechat-config... een map boven de webmap / config.php in de map van Jensiechat)
 
 ## Benodigdheden
 - [ ] Instagram zakelijk of maker, openbaar
@@ -25,7 +25,7 @@
 - [ ] 1 Keuzes
 - [ ] 2 Hosting gekeurd, code geüpload, dashboard opent
 - [ ] 3 App bij Meta, token, app-ID en app-geheim in de wachtwoordmanager
-- [ ] 4 Sleutels in config.php, cronjob draait (Gezondheid groen)
+- [ ] 4 Sleutels ingevuld in het dashboard (Gezondheid, Koppeling met Meta), cronjob draait (Gezondheid groen)
 - [ ] 5 Webhook (naar keuze)
 - [ ] 6 Eerste automation getest, testmodus uit
 - [ ] 7 Privacytekst op de site

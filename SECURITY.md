@@ -16,7 +16,7 @@ Only the latest release gets security fixes.
 
 ## If one of your own keys leaked
 
-That is not a problem in the code, and you can solve it yourself right away: create a new token at Meta and revoke the old one, reset the app secret, or choose a new dashboard password in `config.php`. The steps are in `referentie/en/installation-path.md` (phase 3, "If a key leaks") and `referentie/nl/installatiepad.md`.
+That is not a problem in the code, and you can solve it yourself right away: create a new token at Meta and revoke the old one, reset the app secret, or choose a new dashboard password in the settings file. That file is usually one folder above your web folder, with a name that starts with `jensiechat-config`, and otherwise it is `config.php` in the Jensiechat folder; Health in the dashboard shows where it is. The steps are in `referentie/en/installation-path.md` (phase 3, "If a key leaks"), `referentie/nl/installatiepad.md` and `referentie/es/ruta-de-instalacion.md`.
 
 ## Nederlands
 

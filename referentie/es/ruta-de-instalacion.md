@@ -34,9 +34,9 @@ Una a una: el nombre de la cuenta de Instagram; la dirección de la web; dónde 
 
 ## Fase 2: revisión del alojamiento y subida
 
-1. **Carpeta o subdominio.** El usuario crea una carpeta dentro de la carpeta web (a menudo `public_html/chat`) o un subdominio en el panel de control del proveedor. Con un subdominio: activa también el certificado (gratuito); puede tardar hasta una hora.
-2. **Subida.** Pon el contenido de `code/jensiechat/` en esa carpeta. Lo más fácil: sube la carpeta como zip en el administrador de archivos y descomprímela allí. Comprobación: la carpeta contiene `index.php`, `lib.php`, `keuring.php` y las carpetas `r`, `taal` y `data`. Los archivos ocultos (`.htaccess`) tienen que ir también; algunos administradores de archivos los ocultan.
-3. **Revisión del alojamiento.** Abre `https://<dirección>/keuring.php`. Cada punto sale en verde, naranja o rojo, con lo que hay que hacer. Arregla primero lo rojo. Lo más importante: "Protección con .htaccess" y "Carpeta para los datos"; la base de datos nunca debe poder descargarse por internet.
+1. **Carpeta o subdominio.** El usuario crea una carpeta dentro de la carpeta web (a menudo `public_html/chat`) o un subdominio en el panel de control del proveedor. Con un subdominio: activa también el certificado (gratuito); puede tardar hasta una hora. Pon como máximo un Jensiechat dentro de la misma `public_html`: dos ahí comparten sus ajustes y sus datos. El segundo va en un subdominio con carpeta propia junto a `public_html`, o en un hosting propio.
+2. **Subida.** Pon el contenido de `code/jensiechat/` en esa carpeta. Lo más fácil: sube la carpeta como zip en el administrador de archivos y descomprímela allí. Comprobación: la carpeta contiene `index.php`, `lib.php`, `plek.php`, `keuring.php` y las carpetas `r`, `taal` y `data`. Los archivos ocultos (`.htaccess`) tienen que ir también; algunos administradores de archivos los ocultan.
+3. **Revisión del alojamiento.** Abre `https://<dirección>/keuring.php`. La página sigue el idioma del navegador; añade `?lang=es`, `?lang=en` o `?lang=nl` para elegir. Cada punto sale en verde, naranja o rojo, con lo que hay que hacer. Arregla primero lo rojo. Lo más importante: "Protección con .htaccess" y "Carpeta para los datos"; la base de datos nunca debe poder descargarse por internet.
 4. **La pantalla de configuración.** Abre `https://<dirección>/`. Mientras no haya archivo de ajustes, el panel te lleva a la pantalla de configuración `instellen.php`. Allí el usuario hace esto:
    - elige el idioma arriba (Nederlands, English o Español);
    - escribe el nombre del chat;
@@ -44,19 +44,19 @@ Una a una: el nombre de la cuenta de Instagram; la dirección de la web; dónde 
    - comprueba la dirección de la carpeta (normalmente ya es correcta);
    - elige una contraseña del panel de al menos 12 caracteres. El botón "Créame una" genera una contraseña segura; guárdala enseguida en tu gestor de contraseñas. Con "Mostrar" ves lo que hay escrito.
 
-   Después pulsa **Configurar**. La pantalla escribe sola el archivo de ajustes: si puede, una carpeta por encima de la carpeta web como `jensiechat-config.php` (junto a `public_html`, no dentro); si no, como `config.php` dentro de la carpeta de Jensiechat. También crea sola un `webhook_controlewoord` (palabra de verificación del webhook) y toma la zona horaria del navegador. Luego aparece "Listo. Tu chat está configurado." con el botón "Abrir tu panel". A partir de ese momento la pantalla de configuración queda cerrada para siempre. Las claves de Meta no van aquí; llegan en la fase 4.
+   Después pulsa **Configurar**. La pantalla escribe sola el archivo de ajustes: si puede, una carpeta por encima de la carpeta web como `jensiechat-config.php` (junto a `public_html`, no dentro). Si la carpeta web tiene un nombre propio, como `chat.tuconsulta.com`, ese nombre va detrás: `jensiechat-config-chat.tuconsulta.com.php`. Si no es posible, como `config.php` dentro de la carpeta de Jensiechat. También crea sola un `webhook_controlewoord` (palabra de verificación del webhook) y toma la zona horaria del navegador. Luego aparece "Listo. Tu chat está configurado." con el botón "Abrir tu panel". A partir de ese momento la pantalla de configuración queda cerrada para siempre. Las claves de Meta no van aquí; llegan en la fase 4.
 
    Claude puede ayudar con el nombre, el color y la dirección, también en el navegador. En los campos de contraseña Claude deja de usar el navegador: el usuario los rellena solo, y Claude no pide la contraseña.
    - **"Esta pantalla está cerrada":** la pantalla de configuración solo funciona durante las primeras 24 horas después de subir los archivos. En el administrador de archivos, crea un archivo vacío `instellen.aan` en la carpeta de Jensiechat y vuelve a cargar la página.
    - **"Tu hosting no deja que Jensiechat escriba un archivo aquí...":** pulsa "Descargar config.php" y pon ese archivo como `config.php` en la carpeta de Jensiechat, con el administrador de archivos.
-   - **A mano (la forma antigua):** en el administrador de archivos, copia `config.voorbeeld.php`. Lo más seguro: llama a la copia `jensiechat-config.php` y ponla una carpeta por encima de la carpeta web. Si no: `config.php` dentro de la carpeta de Jensiechat. Rellena: `adres` (la dirección web de la carpeta), `dashboard_wachtwoord` (contraseña del panel, mínimo 12 caracteres, del gestor de contraseñas), `taal`, `naam`, `kleur` y un `webhook_controlewoord` inventado por ti (por ejemplo veinte letras y cifras al azar del gestor de contraseñas). Los campos de Meta se quedan vacíos. El resultado es el mismo.
+   - **A mano (la forma antigua):** en el administrador de archivos, copia `config.voorbeeld.php`. Lo más seguro: llama a la copia `jensiechat-config.php` y ponla junto a `public_html` (en un subdominio con carpeta propia: `jensiechat-config-<nombre de la carpeta>.php` junto a esa carpeta). Si no: `config.php` dentro de la carpeta de Jensiechat. Rellena: `adres` (la dirección web de la carpeta), `dashboard_wachtwoord` (contraseña del panel, mínimo 12 caracteres, del gestor de contraseñas), `taal`, `naam`, `kleur` y un `webhook_controlewoord` inventado por ti (por ejemplo veinte letras y cifras al azar del gestor de contraseñas). Los campos de Meta se quedan vacíos. El resultado es el mismo.
 5. **Abre el panel** en `https://<dirección>/` e inicia sesión con la contraseña.
 
 **Lo que sale mal:**
-- Una página en blanco o "500": a menudo una versión de PHP demasiado antigua. Mira lo que dice la revisión del alojamiento.
+- Una página en blanco o "500": a menudo una versión de PHP demasiado antigua, a veces un archivo que no se ha subido. Mira lo que dice la revisión del alojamiento.
 - "Esta pantalla está cerrada", "Tu hosting no deja que Jensiechat escriba un archivo aquí..." o "Jensiechat ya está configurado" sin que el usuario haya rellenado la pantalla: mira `si-ves-esto.md`.
 - "La dirección debe empezar por https://": en la pantalla de configuración o en `adres` hay `http://` o nada.
-- Solo con la forma a mano: "Hay un error de escritura en config.php hacia la línea ..." (There is a typo in config.php around line ...): falta una comilla o una coma. Cada línea tiene la forma `'naam' => 'text',`.
+- Solo con la forma a mano: "Hay un error de escritura en ... hacia la línea ..." (There is a typo in ... around line ...): falta una comilla o una coma. Cada línea tiene la forma `'naam' => 'text',`.
 
 - **Qué funciona ahora:** el panel está en tu propia web, protegido con tu contraseña.
 - **Cómo lo ves tú:** en Estado (Health), "Todavía no hay ningún token" (Token: no token filled in yet) en rojo, que ahora es lo correcto, y "Dónde se guardan tus datos" (Where your data is stored) en verde o naranja.
@@ -114,7 +114,7 @@ En la app de Instagram del móvil, con la sesión iniciada en la cuenta de tu co
 Si alguien pega un token, un secreto de la app o una contraseña en el chat o lo enseña en una captura, considéralo filtrado:
 - **token:** crea un token nuevo para el usuario del sistema y revoca el antiguo (en el usuario del sistema, gestionar o revocar tokens);
 - **secreto de la app:** Configuración de la app (App settings), Básica (Basic), restablece el secreto;
-- **contraseña del panel:** elige una nueva y ponla en el archivo de ajustes (`jensiechat-config.php` una carpeta por encima de la carpeta web, o `config.php` en la carpeta de Jensiechat), con el administrador de archivos.
+- **contraseña del panel:** elige una nueva y ponla en el archivo de ajustes (una carpeta por encima de la carpeta web, con un nombre que empieza por `jensiechat-config`, o `config.php` en la carpeta de Jensiechat), con el administrador de archivos.
 
 El usuario pega un token o un secreto de la app nuevo en el panel, en Estado (Health), tarjeta "Conexión con Meta". Rellena solo el campo nuevo: un campo vacío conserva el valor actual.
 
@@ -136,7 +136,7 @@ El usuario pega un token o un secreto de la app nuevo en el panel, en Estado (He
 
 - **Qué funciona ahora:** Jensiechat habla con Meta y comprueba cada minuto.
 - **Cómo lo ves tú:** en Estado (Health), Token, Cuenta de Instagram (Instagram account) y Comprobación propia (Own check) están en verde.
-- **Siguiente paso:** si quieres, el webhook (fase 5); si no, la primera automatización (fase 6).
+- **Siguiente paso:** si quieres, el webhook (fase 5); si no, la primera regla (fase 6).
 
 ## Fase 5: webhook (opcional)
 
@@ -148,9 +148,9 @@ Dilo con sinceridad: sin App Review, Meta normalmente solo envía avisos de come
 
 - **Qué funciona ahora:** Meta conoce la dirección de tu webhook.
 - **Cómo lo ves tú:** el registro dice "Meta ha verificado la dirección del webhook" (Meta has verified the webhook address).
-- **Siguiente paso:** la primera automatización.
+- **Siguiente paso:** la primera regla.
 
-## Fase 6: la primera automatización, en modo de prueba
+## Fase 6: la primera regla, en modo de prueba
 
 Pregunta de una en una: la palabra clave (corta, una sola palabra); el enlace; qué publicación (una publicación, todas las publicaciones o "la próxima publicación que suba").
 
@@ -178,6 +178,6 @@ Claude rellena `code/privacy/privacy-texto.es.md` con los datos de la consulta. 
 
 Transmite: mira Estado (Health) una vez a la semana; si algo se para, los comentarios de menos de 7 días se siguen respondiendo en cuanto vuelve a funcionar; una vez al año revisa el texto de privacidad y cambia la contraseña del panel (en el archivo de ajustes, con el administrador de archivos). Anota en `voortgang.md` que la instalación está terminada.
 
-Actualizar: sube el código nuevo encima de la carpeta antigua. El archivo de ajustes y la carpeta de datos se quedan. Nunca sobrescribas el archivo de ajustes con `config.voorbeeld.php`.
+Actualizar: primero una copia de seguridad del archivo de ajustes y de la carpeta de datos, en un sitio fuera de la carpeta web o en tu ordenador (Estado muestra en "Dónde se guardan tus datos" dónde están los dos). Después sube el código nuevo encima de la carpeta antigua, incluidos los archivos ocultos `.htaccess`. El archivo de ajustes y la carpeta de datos se quedan. Nunca sobrescribas el archivo de ajustes con `config.voorbeeld.php`. Cuando todo funcione después de actualizar, borra esa copia: contiene tus claves y los nombres y comentarios de las personas, y lo que borres en Jensiechat sigue en esa copia.
 
-Dejar de usarlo: automatizaciones desactivadas, cron job eliminado, la carpeta y la carpeta de datos borradas, el archivo de ajustes borrado también (mira también una carpeta por encima de la carpeta web, `jensiechat-config.php`), la app eliminada en Meta, texto de privacidad actualizado.
+Dejar de usarlo: reglas desactivadas, cron job eliminado, la carpeta y la carpeta de datos borradas, el archivo de ajustes borrado también (mira también una carpeta por encima de la carpeta web: nombres que empiezan por `jensiechat-config` y `jensiechat-data`; Estado muestra dónde están, míralo antes de borrar la carpeta), el token revocado en Meta (en el usuario del sistema), la app eliminada en Meta, texto de privacidad actualizado. Si hay otro Jensiechat en este hosting, mira primero en Estado de ese otro si usa la misma carpeta de datos y el mismo archivo de ajustes. Si es así, deja esos dos donde están.

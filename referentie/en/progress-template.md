@@ -8,7 +8,7 @@
 - Jensiechat address: 
 - Dashboard language: en
 - Dashboard name and colour: 
-- config.php is: (in the folder / one folder above the web folder)
+- Settings file, name and place: (jensiechat-config... one folder above the web folder / config.php in the Jensiechat folder)
 
 ## Requirements
 - [ ] Instagram business or creator, public
@@ -25,7 +25,7 @@
 - [ ] 1 Choices
 - [ ] 2 Hosting checked, code uploaded, dashboard opens
 - [ ] 3 App at Meta, token, app ID and app secret in the password manager
-- [ ] 4 Keys in config.php, cron job runs (Health green)
+- [ ] 4 Keys filled in in the dashboard (Health, Connection with Meta), cron job runs (Health green)
 - [ ] 5 Webhook (optional)
 - [ ] 6 First automation tested, test mode off
 - [ ] 7 Privacy text on the site

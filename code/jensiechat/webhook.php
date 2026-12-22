@@ -10,22 +10,23 @@ require __DIR__ . '/lib.php';
 header('X-Robots-Tag: noindex, nofollow');
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-  if ($JC_VERIFY !== '' && ($_GET['hub_mode'] ?? '') === 'subscribe' && hash_equals($JC_VERIFY, (string)($_GET['hub_verify_token'] ?? ''))) {
-    header('Content-Type: text/plain'); echo (string)($_GET['hub_challenge'] ?? ''); jc_log('webhook', jc_t('log.webhook_gecontroleerd')); exit;
+  if ($JC_VERIFY !== '' && ($_GET['hub_mode'] ?? '') === 'subscribe' && hash_equals($JC_VERIFY, jc_tekst($_GET['hub_verify_token'] ?? ''))) {
+    header('Content-Type: text/plain'); echo jc_tekst($_GET['hub_challenge'] ?? ''); jc_log('webhook', jc_t('log.webhook_gecontroleerd')); exit;
   }
   http_response_code(403); echo 'nee'; exit;
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); exit; }
 if ($JC_APP_SECRET === '') { http_response_code(503); echo 'niet ingesteld'; exit; }
 
-$ruw = file_get_contents('php://input');
-$sig = (string)($_SERVER['HTTP_X_HUB_SIGNATURE_256'] ?? '');
+// Een melding van Meta is klein. Meer dan 1 MB is geen melding en wordt niet gelezen.
+$ruw = jc_invoer(); if ($ruw === null) { http_response_code(413); echo 'nee'; exit; }
+$sig = jc_tekst($_SERVER['HTTP_X_HUB_SIGNATURE_256'] ?? '');
 if (!hash_equals('sha256=' . hash_hmac('sha256', $ruw, $JC_APP_SECRET), $sig)) {
   // Niet van Meta (of met een ander geheim ondertekend): weigeren, en eens per uur noteren.
   if ((int)jc_get('sig_fout_log', 0) < time() - 3600) { jc_set('sig_fout_log', time()); jc_log('fout', jc_t('log.handtekening')); }
   http_response_code(403); echo 'nee'; exit;
 }
-$payload = json_decode($ruw, true) ?: [];
+$payload = json_decode($ruw, true); if (!is_array($payload)) $payload = [];
 jc_set('laatste_webhook', time());
 
 // Eerst alles vastleggen, dan Meta meteen antwoorden (Meta wil snel een 200), daarna pas versturen.

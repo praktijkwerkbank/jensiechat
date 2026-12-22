@@ -2,6 +2,62 @@
 
 All notable changes to Jensiechat are listed here. The version number lives in one place in the code (`JC_VERSIE` in `code/jensiechat/lib.php`) and in the metadata of `SKILL.md`.
 
+## 1.2.3 (2026-12-22)
+
+Updating is safe for an existing installation: your settings file and database stay where they are and are found there, and the database gets three new columns by itself. Upload the hidden `.htaccess` files as well, and look at Health afterwards.
+
+Where your data is stored
+- In a folder such as `public_html/web/chat`, the database could end up inside the public web folder while everything was green. Jensiechat now looks at the outermost web folder and at what the server itself reports.
+- On a subdomain with its own folder (such as `chat.yourpractice.com`), the settings file and the database now go next to that folder, with the folder name added, instead of inside it.
+- Health now asks for the real database over the internet whenever it is inside the web folder, says what to do, and shows where the data folder and the settings file are.
+- The hosting check only says "Works" after a clear refusal by your own server, and it follows the language of your browser.
+
+Messages
+- An automation for one post now also works on an older post, and "All posts" looks at your 50 newest posts and reels instead of 12.
+- During an outage at Meta, or with a broken token, messages keep waiting and go out later by themselves, up to 7 days after the comment. Before, they failed for good within seconds.
+- Switching an automation off, deleting it or putting it in test mode now also stops messages that were still waiting.
+- If one person cannot receive a message, other people still get theirs with buttons.
+- With hundreds of new comments at once, all of them are read; what does not fit in one round follows in the next.
+- An automation in test mode no longer blocks another one with the same keyword for ordinary followers.
+- One message per person per 24 hours now also holds when Meta sends no account number.
+
+Dashboard
+- After pasting a token of another Instagram account, Jensiechat looks up the right account again. A hyphen in the Instagram ID field clears it.
+- "Try a comment" shows the automation that would really respond, "Check now" always fetches new posts, and buttons and switches go back to the right position when something fails.
+
+Safety and privacy
+- The brake on guessing the dashboard password now also counts attempts from many addresses.
+- "Erase someone's data" also erases what is stored under an older name of the same account, and the list of comments already seen no longer holds Instagram's own comment numbers.
+- Keys are removed from error messages before they are stored or shown.
+- Clicks on short links are counted with a limit per minute, and old clicks are merged into daily totals. The link itself always works.
+- Error messages no longer show folder names of your server, requests above 1 MB are refused, the protective headers are sent without `.htaccess` too, and copies of the settings file are blocked.
+- The privacy text now says that your web host keeps a technical log with IP addresses for a while.
+- The privacy text and the README files now also name the labels you give someone.
+- The update steps now tell you to delete the backup once everything works, because it holds your keys and people's names.
+- `SECURITY.md` says where the settings file really is.
+
+Checked again on the same day (22 December 2026)
+- To test your hosting first, upload `keuring.php` and `plek.php` together. All guides say so now, and with only `keuring.php` you get a clear message instead of an empty page.
+- A public reply that could not be posted for six hours is now shown as failed, with the button "Post reply again". Before, it said "Reply follows" for good.
+- Two installations under the same `public_html` share their settings and data. The setup screen and the guides now say so, and tell you to check for another Jensiechat before you delete anything.
+- The Spanish guides use the same word as the dashboard for an automation ("regla"), and all files point to the Spanish guide too.
+- Choosing another post for an automation that is already on now counts from that moment. "The next post or reel" really waits for your next post, and people who commented on the other post earlier no longer get a message after all.
+- If the automation has attached itself to your new post while the edit screen was open, saving that screen no longer undoes it.
+- If you delete an automation and make it again with the same short link, Jensiechat now says why that link is taken and suggests a free one.
+- If the folder at `datamap` in the settings file does not exist, is not a full path or cannot be written to, Jensiechat now stops with a clear message. Before, it silently started with an empty database, sometimes inside the web folder. The folder is no longer created for you. If you get this message after updating, see "If you see this, do this".
+- The troubleshooting lists again quote the message about a missing settings file, and two others, as they appear on the screen.
+- Jensiechat now also works on hosting that has disabled PHP functions such as `ini_set`, `set_time_limit`, `link` or `chmod`. Before, a single disabled function could stop messages or the setup screen. The hosting check now has a line about this.
+- If saving the settings goes wrong, the temporary file with your password and keys is always removed. Leftovers from an older version are cleaned up the next time you save.
+- You can now choose every post Jensiechat knows, not only the 30 newest. The screen and the troubleshooting lists say that an older post that is not in the list cannot be chosen.
+- If you erase someone's data while a message to that person is on its way, the name no longer comes back in the log, and nothing more is sent afterwards.
+- Two automations with the same keyword, one with and one without an accent (guía and guia), now give a warning when you save. Before, the second one never responded.
+- Messages about the address and the password now name your real settings file, and the guides no longer call it only `config.php`.
+
+Texts
+- `SKILL.md` and `BOUWPAKKET.md` have four rules that keep your website intact: its own subdomain and folder, access to that folder only, a backup first, and only the one DNS record for the subdomain.
+- Updating starts with a backup, and removing now also names the settings file and revoking the token.
+- Spanish is named wherever the languages are listed, and small language errors were corrected.
+
 ## 1.2.2 (2026-12-13)
 
 - New file `BOUWPAKKET.md` (English, Nederlands, Español): what Jensiechat is (a Claude skill with example code that you build, host and own), that it comes as is, and who is responsible for what.

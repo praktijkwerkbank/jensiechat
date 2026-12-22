@@ -36,13 +36,13 @@ Go through this list before installing anything. For each item: what it is, how 
 
 No MySQL, no Node, no SSH needed.
 
-**How to check.** If you have a WordPress site on your own hosting, you almost always have this already. To be sure, use `keuring.php` from the package: upload it and open it in your browser; it says green or red for each item. It cannot see the cron job: check in your host's control panel whether there is "Cron jobs" or "Scheduled tasks" and whether you can choose "every minute".
+**How to check.** If you have a WordPress site on your own hosting, you almost always have this already. To be sure, use `keuring.php` from the package: upload it together with `plek.php` into the same folder and open `keuring.php` in your browser; it says green or red for each item. It cannot see the cron job: check in your host's control panel whether there is "Cron jobs" or "Scheduled tasks" and whether you can choose "every minute".
 
 **If you do not have it.** If your site is with a website builder without its own hosting (such as Wix, Squarespace or Jimdo), Jensiechat cannot run there. Get a small hosting plan as well and point a subdomain (for example `chat.yourpractice.com`) to it; your site stays where it is. Choose the host yourself; Claude can explain what to look for, but does not sign up for anything for you. If your host cannot run a task every minute, ask whether it can, or choose another plan.
 
 ## 5. Access to your host's file manager or FTP
 
-**What it is.** You must be able to upload files, extract a zip, create a folder or subdomain, and edit a file (`config.php`).
+**What it is.** You must be able to upload files, extract a zip, create a folder or subdomain, and edit a text file (the settings file).
 
 **How to check.** Log in at your host. If you see something like "File Manager" or FTP details, you are set.
 

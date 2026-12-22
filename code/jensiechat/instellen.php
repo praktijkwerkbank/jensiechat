@@ -66,7 +66,7 @@ if ($open && $_SERVER['REQUEST_METHOD'] === 'POST') {
     if (in_array($w['tijdzone'], timezone_identifiers_list(), true)) $c['tijdzone'] = $w['tijdzone'];
     foreach (['meta_app_id', 'meta_app_geheim', 'meta_token', 'instagram_id'] as $k) $c[$k] = '';
     // Nog een keer kijken: is er intussen (door een tweede bezoek) al een instellingenbestand?
-    if (jc_config_pad() !== '') { $ingesteld = true; $open = false; }
+    if (jc_plek_config() !== '') { $ingesteld = true; $open = false; }
     elseif (($f = jc_config_schrijf($c, jc_config_doel(), true)) === '') {
       $klaar = true; @unlink($aanBestand);
     } elseif ($f === 'in.al_bestand') { $ingesteld = true; $open = false;

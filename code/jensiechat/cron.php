@@ -14,11 +14,12 @@ if (PHP_SAPI !== 'cli') {
   // Dezelfde rem tegen raden als het dashboard: zonder die rem zou dit adres een vrije weg zijn om het wachtwoord te proberen.
   if (jc_dashboard_fout() !== '' || jc_sleutel_check() !== 'ok') { http_response_code(403); echo '{"ok":false}'; exit; }
 }
+try { jc_db(); } catch (Throwable $e) { echo ($e instanceof JcFout ? $e->getMessage() : jc_t('stop.onverwacht')) . "\n"; exit(1); } // bijvoorbeeld: het dashboard is nog nooit geopend
 $slot = @fopen(jc_dir() . '/cron.lock', 'c'); $heb = false;
 for ($i = 0; $slot && $i < 50 && !($heb = flock($slot, LOCK_EX | LOCK_NB)); $i++) usleep(200000);
 if (!$heb) { jc_set('cron_botsing', time()); jc_set('cron_botsingen', (int)jc_get('cron_botsingen', 0) + 1); echo "al bezig\n"; exit; }
-@set_time_limit(90);
-$start = time(); $sec = (int)(getenv('JC_CRON_SEC') ?: ($_GET['sec'] ?? 0)); $sec = max(0, min($sec, 55));
+if (function_exists('set_time_limit')) @set_time_limit(90);
+$start = time(); $sec = (int)(jc_plek_env('JC_CRON_SEC') ?: jc_tekst($_GET['sec'] ?? 0)); $sec = max(0, min($sec, 55));
 $eind = $sec ? $start + $sec : $start - ($start % 60) + 57; if (!$sec && $eind - $start < 5) $eind += 60; // te laat begonnen: de volgende minuut erbij
 jc_set('laatste_cron', $start);
 

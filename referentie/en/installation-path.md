@@ -24,7 +24,7 @@ Then `requirements.md`, item by item, one question per message. If something is 
 
 ## Phase 1: choices
 
-One at a time: the Instagram account name; the website address; where Jensiechat goes (a folder `yourpractice.com/chat` or a subdomain `chat.yourpractice.com`); the language (`nl` or `en`, setting `taal`); a name for the dashboard (`naam`; no "Insta", "IG", "Facebook" or "Meta" in it) and an accent colour (`kleur`; the main colour of the website usually works).
+One at a time: the Instagram account name; the website address; where Jensiechat goes (a folder `yourpractice.com/chat` or a subdomain `chat.yourpractice.com`); the language (`nl`, `en` or `es`, setting `taal`); a name for the dashboard (`naam`; no "Insta", "IG", "Facebook" or "Meta" in it) and an accent colour (`kleur`; the main colour of the website usually works).
 
 - **What works now:** the choices are fixed.
 - **How you can see it yourself:** they are in `voortgang.md`.
@@ -32,9 +32,9 @@ One at a time: the Instagram account name; the website address; where Jensiechat
 
 ## Phase 2: hosting check and upload
 
-1. **Folder or subdomain.** The user creates a folder in the web folder (often `public_html/chat`) or a subdomain in the host's control panel. For a subdomain: also switch on the (free) certificate; this can take up to an hour.
-2. **Upload.** Put the contents of `code/jensiechat/` in that folder. Easiest: upload the folder as a zip in the file manager and extract it there. Check: the folder contains `index.php`, `lib.php`, `keuring.php` and the folders `r`, `taal` and `data`. Hidden files (`.htaccess`) must come along; some file managers hide them.
-3. **Hosting check.** Open `https://<address>/keuring.php`. Each item is green, orange or red, with what to do. Fix red first. Most important: "Protection with .htaccess" and "Folder for the data"; the database must never be downloadable over the internet.
+1. **Folder or subdomain.** The user creates a folder in the web folder (often `public_html/chat`) or a subdomain in the host's control panel. For a subdomain: also switch on the (free) certificate; this can take up to an hour. Put at most one Jensiechat under the same `public_html`: two there share their settings and data. A second one gets a subdomain with its own folder next to `public_html`, or its own hosting.
+2. **Upload.** Put the contents of `code/jensiechat/` in that folder. Easiest: upload the folder as a zip in the file manager and extract it there. Check: the folder contains `index.php`, `lib.php`, `plek.php`, `keuring.php` and the folders `r`, `taal` and `data`. Hidden files (`.htaccess`) must come along; some file managers hide them.
+3. **Hosting check.** Open `https://<address>/keuring.php`. The page follows the language of the browser; add `?lang=en`, `?lang=nl` or `?lang=es` to choose. Each item is green, orange or red, with what to do. Fix red first. Most important: "Protection with .htaccess" and "Folder for the data"; the database must never be downloadable over the internet.
 4. **The setup screen.** Open `https://<address>/`. As long as there is no settings file, the dashboard sends you to the setup screen `instellen.php`. There the user does this:
    - pick the language at the top (Nederlands, English or Español);
    - fill in the name of the chat;
@@ -42,19 +42,19 @@ One at a time: the Instagram account name; the website address; where Jensiechat
    - check the address of the folder (usually it is already right);
    - choose a dashboard password of at least 12 characters. The button "Make one for me" makes a strong password; put it in your password manager right away. "Show" lets you see what is there.
 
-   Then press **Set up**. The screen writes the settings file itself: preferably one folder above the web folder as `jensiechat-config.php` (next to `public_html`, not inside it), otherwise as `config.php` in the Jensiechat folder. It also makes a `webhook_controlewoord` (webhook verify word) by itself and takes over the time zone of the browser. Then it says "Done. Your chat is set up." with the button "Open your dashboard". From then on the setup screen is closed for good. The keys from Meta do not go here; they follow in phase 4.
+   Then press **Set up**. The screen writes the settings file itself: preferably one folder above the web folder as `jensiechat-config.php` (next to `public_html`, not inside it). If the web folder has its own name, such as `chat.yourpractice.com`, that name is added: `jensiechat-config-chat.yourpractice.com.php`. If that is not possible, as `config.php` in the Jensiechat folder. It also makes a `webhook_controlewoord` (webhook verify word) by itself and takes over the time zone of the browser. Then it says "Done. Your chat is set up." with the button "Open your dashboard". From then on the setup screen is closed for good. The keys from Meta do not go here; they follow in phase 4.
 
    Claude may help with the name, the colour and the address, also in the browser. At the password fields Claude stops using the browser: the user fills them in alone, and Claude does not ask for the password.
    - **"This screen is closed":** the setup screen only works in the first 24 hours after uploading. In the file manager, create an empty file `instellen.aan` in the Jensiechat folder and reload the page.
    - **"Your host does not let Jensiechat write a file here...":** press "Download config.php" and put that file in the Jensiechat folder as `config.php`, using the file manager.
-   - **By hand instead (the old way):** in the file manager, copy `config.voorbeeld.php`. Safest: name the copy `jensiechat-config.php` and put it one folder above the web folder. Otherwise: `config.php` in the Jensiechat folder. Fill in: `adres` (the web address of the folder), `dashboard_wachtwoord` (dashboard password, at least 12 characters, from the password manager), `taal`, `naam`, `kleur` and a self-made `webhook_controlewoord` (for example twenty random letters and digits from the password manager). The Meta fields stay empty. The result is the same.
+   - **By hand instead (the old way):** in the file manager, copy `config.voorbeeld.php`. Safest: name the copy `jensiechat-config.php` and put it next to `public_html` (for a subdomain with its own folder: `jensiechat-config-<folder name>.php` next to that folder). Otherwise: `config.php` in the Jensiechat folder. Fill in: `adres` (the web address of the folder), `dashboard_wachtwoord` (dashboard password, at least 12 characters, from the password manager), `taal`, `naam`, `kleur` and a self-made `webhook_controlewoord` (for example twenty random letters and digits from the password manager). The Meta fields stay empty. The result is the same.
 5. **Open the dashboard** at `https://<address>/` and log in with the password.
 
 **What goes wrong:**
-- A white page or "500": often a PHP version that is too old. See what the hosting check says.
+- A white page or "500": often a PHP version that is too old, sometimes a file that was not uploaded. See what the hosting check says.
 - "This screen is closed", "Your host does not let Jensiechat write a file here..." or "Jensiechat is already set up" while the user did not fill in the screen: see `if-you-see-this.md`.
 - "The address must start with https://": the setup screen or `adres` contains `http://` or nothing.
-- Only with the manual way: "There is a typo in config.php around line ...": a missing quote or comma. Every line looks like `'naam' => 'text',`.
+- Only with the manual way: "There is a typo in ... around line ...": a missing quote or comma. Every line looks like `'naam' => 'text',`.
 
 - **What works now:** the dashboard is on your own site, behind your password.
 - **How you can see it yourself:** under Health, "Token: no token filled in yet" (red, which is correct now) and "Where your data is stored" green or orange.
@@ -112,7 +112,7 @@ In the Instagram app on your phone, logged in as your practice account: Settings
 If someone pastes a token, app secret or password in the chat or shows it on a screenshot, treat it as leaked:
 - **token:** create a new token for the system user and revoke the old one (at the system user, manage or revoke tokens);
 - **app secret:** App settings, Basic, reset the secret;
-- **dashboard password:** choose a new one and put it in the settings file (`jensiechat-config.php` one folder above the web folder, or `config.php` in the Jensiechat folder), using the file manager.
+- **dashboard password:** choose a new one and put it in the settings file (one folder above the web folder, with a name that starts with `jensiechat-config`, or `config.php` in the Jensiechat folder), using the file manager.
 
 The user pastes a new token or app secret in the dashboard under Health, card "Connection with Meta". Only fill in the new field: an empty field keeps the current value.
 
@@ -176,6 +176,6 @@ Claude fills in `code/privacy/privacy-text.en.md` with the practice's details. T
 
 Pass on: look at Health once a week; if something stops, comments younger than 7 days are still answered once it works again; once a year review the privacy text and replace the dashboard password (in the settings file, using the file manager). Note in `voortgang.md` that the installation is done.
 
-Updating: upload the new code over the old folder. The settings file and the data folder stay. Never overwrite the settings file with `config.voorbeeld.php`.
+Updating: first a backup of the settings file and the data folder, in a place outside the web folder or on your own computer (Health shows at "Where your data is stored" where both are). Then upload the new code over the old folder, including the hidden `.htaccess` files. The settings file and the data folder stay. Never overwrite the settings file with `config.voorbeeld.php`. Once everything works after the update, delete that backup: it holds your keys and people's names and comments, and what you erase in Jensiechat stays in that copy.
 
-Stopping: automations off, cron job removed, the folder and the data folder deleted, the settings file deleted too (also look one folder above the web folder, `jensiechat-config.php`), the app removed at Meta, privacy text updated.
+Stopping: automations off, cron job removed, the folder and the data folder deleted, the settings file deleted too (also look one folder above the web folder: names that start with `jensiechat-config` and `jensiechat-data`; Health shows where they are, look that up before deleting the folder), the token revoked at Meta (at the system user), the app removed at Meta, privacy text updated. If there is another Jensiechat on this hosting, first check in Health of that other one whether it uses the same data folder and settings file. If so, leave those two in place.

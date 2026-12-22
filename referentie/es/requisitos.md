@@ -38,13 +38,13 @@ Repasa esta lista antes de instalar nada. Para cada punto: qué es, cómo compro
 
 No hace falta MySQL, ni Node, ni SSH.
 
-**Cómo comprobarlo.** Si tienes una web de WordPress en tu propio alojamiento, casi siempre ya lo tienes. Para estar seguro, usa `keuring.php` del paquete: súbelo y ábrelo en tu navegador; te dice verde o rojo para cada punto. El cron job no lo puede ver: mira en el panel de control de tu proveedor si hay "Cron jobs" o "Tareas programadas" y si puedes elegir "cada minuto".
+**Cómo comprobarlo.** Si tienes una web de WordPress en tu propio alojamiento, casi siempre ya lo tienes. Para estar seguro, usa `keuring.php` del paquete: súbelo junto con `plek.php` a la misma carpeta y abre `keuring.php` en tu navegador; te dice verde o rojo para cada punto. El cron job no lo puede ver: mira en el panel de control de tu proveedor si hay "Cron jobs" o "Tareas programadas" y si puedes elegir "cada minuto".
 
 **Si no lo tienes.** Si tu web está en un creador de webs sin alojamiento propio (como Wix, Squarespace o Jimdo), Jensiechat no puede funcionar allí. Contrata además un pequeño plan de alojamiento y haz que un subdominio (por ejemplo `chat.tupractica.com`) apunte a él; tu web se queda donde está. El proveedor lo eliges tú; Claude puede explicarte en qué fijarte, pero no contrata nada por ti. Si tu proveedor no puede ejecutar una tarea cada minuto, pregunta si es posible o elige otro plan.
 
 ## 5. Acceso al administrador de archivos o FTP de tu proveedor
 
-**Qué es.** Tienes que poder subir archivos, descomprimir un zip, crear una carpeta o un subdominio y editar un archivo (`config.php`).
+**Qué es.** Tienes que poder subir archivos, descomprimir un zip, crear una carpeta o un subdominio y editar un archivo de texto (el archivo de ajustes).
 
 **Cómo comprobarlo.** Entra en tu proveedor. Si ves algo como "Administrador de archivos", "File Manager" o datos de FTP, está todo bien.
 

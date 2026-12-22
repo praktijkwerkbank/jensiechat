@@ -36,13 +36,13 @@ Loop deze lijst na voordat je iets installeert. Per punt: wat het is, hoe je kij
 
 Geen MySQL, geen Node, geen SSH nodig.
 
-**Zo kijk je.** Heb je een WordPress-site op eigen hosting, dan heb je dit bijna altijd al. Zeker weten doe je het met `keuring.php` uit het pakket: upload hem en open hem in je browser, hij zegt per punt groen of rood. De cronjob kan de keuring niet zien: kijk in het paneel van je host of er "Cronjobs" of "Geplande taken" is en of je "elke minuut" kunt kiezen.
+**Zo kijk je.** Heb je een WordPress-site op eigen hosting, dan heb je dit bijna altijd al. Zeker weten doe je het met `keuring.php` uit het pakket: upload hem samen met `plek.php` in dezelfde map en open `keuring.php` in je browser, hij zegt per punt groen of rood. De cronjob kan de keuring niet zien: kijk in het paneel van je host of er "Cronjobs" of "Geplande taken" is en of je "elke minuut" kunt kiezen.
 
 **Heb je het niet.** Staat je site bij een websitebouwer zonder eigen hosting (zoals Wix, Squarespace of Jimdo), dan kan Jensiechat daar niet draaien. Neem dan een klein hostingpakket erbij en laat een subdomein (bijvoorbeeld `chat.jouwpraktijk.nl`) daarheen wijzen; je site blijft waar hij is. Kies zelf de host; Claude kan uitleggen waar je op let, maar sluit niets voor je af. Kan je host geen taak per minuut draaien, vraag dan of dat wel kan, of kies een ander pakket.
 
 ## 5. Toegang tot de bestandsbeheerder of FTP van je host
 
-**Wat het is.** Je moet bestanden kunnen uploaden, een zip uitpakken, een map of subdomein maken en een bestand (`config.php`) kunnen bewerken.
+**Wat het is.** Je moet bestanden kunnen uploaden, een zip uitpakken, een map of subdomein maken en een tekstbestand (het instellingenbestand) kunnen bewerken.
 
 **Zo kijk je.** Log in bij je host. Zie je iets als "Bestandsbeheer", "File Manager" of FTP-gegevens, dan zit het goed.
 

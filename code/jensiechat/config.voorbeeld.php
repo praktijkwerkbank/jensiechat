@@ -3,8 +3,9 @@
 //
 // Zo gebruik je het:
 // 1. Kopieer dit bestand in de bestandsbeheerder van je host en noem de kopie config.php (in deze map).
-//    Veiliger: noem de kopie jensiechat-config.php en zet hem een map boven je webmap
-//    (naast public_html, niet erin). Jensiechat kijkt daar eerst.
+//    Veiliger: noem de kopie jensiechat-config.php en zet hem naast public_html, niet erin.
+//    Heeft je subdomein een eigen map, zoals chat.jouwpraktijk.nl, zet hem dan naast die map met de mapnaam erachter:
+//    jensiechat-config-chat.jouwpraktijk.nl.php. Jensiechat kijkt daar eerst.
 // 2. Vul de waarden tussen de aanhalingstekens in. Laat de aanhalingstekens en de komma aan het eind van elke regel staan.
 // 3. Sla op en open het dashboard. Klopt er iets niet, dan zegt het dashboard wat.
 //
@@ -18,7 +19,7 @@ return [
   // Een wachtwoord voor het dashboard, minstens 12 tekens. Bedenk een lange zin of laat je wachtwoordmanager er een maken.
   'dashboard_wachtwoord' => '',
 
-  // ── Meta (zie fase 3 in referentie/nl/installatiepad.md of referentie/en/installation-path.md in de skill) ──
+  // ── Meta (zie fase 3 in referentie/nl/installatiepad.md, referentie/en/installation-path.md of referentie/es/ruta-de-instalacion.md in de skill) ──
   // Het app-ID: in je app bij Meta onder App-instellingen, Basis. Alleen cijfers.
   'meta_app_id' => '',
 
@@ -58,6 +59,7 @@ return [
 
   // Waar de database komt. Leeg = een map jensiechat-data naast je webmap (aanbevolen).
   // Alleen invullen als je host dat niet toestaat, met het volledige pad, bijvoorbeeld '/home/jouwnaam/jensiechat-data'.
+  // Maak die map eerst zelf. Bestaat hij niet, of mag de server er niet schrijven, dan stopt Jensiechat met een melding.
   'datamap' => '',
 
   // Werken de korte links niet (je server leest geen .htaccess)? Zet dit dan op false (zonder aanhalingstekens).
